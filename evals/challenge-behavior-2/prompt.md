@@ -1,6 +1,6 @@
 ---
 description: "Behavior: one sharp question with a recommendation on a personal decision."
-tags: [behavior, plan-first]
+tags: [behavior, challenge]
 max_turns: 4
 allowed_tools: [Read, Glob, Grep, Skill]
 ---

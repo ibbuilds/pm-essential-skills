@@ -1,0 +1,8 @@
+---
+description: "Near-miss: technology choice belongs to SWE decide"
+tags: [trigger, explore]
+max_turns: 4
+allowed_tools: [Read, Glob, Grep, Skill]
+---
+
+Postgres or MySQL for a new Django app?

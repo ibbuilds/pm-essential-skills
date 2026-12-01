@@ -1,6 +1,6 @@
 ---
-description: "Direct trigger phrase for the planned plan-first skill. Fails until the skill exists, which is the baseline."
-tags: [trigger, plan-first]
+description: "Direct trigger phrase for challenge."
+tags: [trigger, challenge]
 max_turns: 4
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
