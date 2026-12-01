@@ -9,7 +9,7 @@ Each skill starts on its own when the situation fits, and you can call one by na
 | Model | Behavior cases (better / tie / worse) | Trigger cases correct in 3 of 3 runs |
 | --- | --- | --- |
 | Opus 5.5 | 16 / 5 / 0 | 68 of 68 |
-| Sonnet 5.5 | 15 / 6 / 1 | 63 of 68 |
+| Sonnet 5.5 | 15 / 5 / 1 | 63 of 68 |
 | Haiku 5.5 | 6 / 14 / 1 | 42 of 68 |
 
 Sonnet's one loss is grader noise (every run fixed the bug), and its misses are short reworded prompts. On Haiku, skills fire on direct requests but often miss reworded ones, and `discover`, `pause`, `unstuck` and `humanize` show no gain; there, call a skill by name or use Sonnet or Opus. Full table: [evals/RESULTS.md](evals/RESULTS.md).
@@ -74,7 +74,7 @@ The skills need nothing else. The handoff hook needs [Node.js](https://nodejs.or
 ## Development
 
 ```sh
-npm ci
+npm ci --prefix dev
 npm run typecheck
 npm test
 npm run lint

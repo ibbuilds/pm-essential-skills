@@ -19,7 +19,8 @@ jobs:
         with:
           node-version: 24
           cache: npm
-      - run: npm ci
+          cache-dependency-path: dev/package-lock.json
+      - run: npm ci --prefix dev
       - name: Typecheck
         run: npm run typecheck
       - name: Test the lint script and the hook

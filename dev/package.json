@@ -1,0 +1,13 @@
+{
+  "name": "pm-essential-skills-dev",
+  "private": true,
+  "type": "module",
+  "description": "Development toolchain. Kept out of the plugin root so Claude Code's install doesn't copy it into the plugin cache.",
+  "scripts": {
+    "typecheck": "tsc -p ../tsconfig.json"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
+  }
+}

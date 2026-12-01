@@ -17,7 +17,7 @@ First release. Seven skills for the work before and around building: `discover`,
 - Removed `side-task` and its `BACKLOG.md` startup line: no measured gain, and it interrupted more than it helped.
 - Removed the context-check hook: Claude Code's `/autocompact` owns the threshold, and no study supports a fixed one.
 - Evals grade outcomes instead of the skill's format, cover every front-end skill, and keep a holdout set of trigger cases. `npm run eval:summary` writes [evals/RESULTS.md](evals/RESULTS.md), with a row per case and model, and prefers a clean run over a later one that hit errors.
-- Supporting code is TypeScript run directly by Node 22.18+ (hook, lint, tests). Python and PyYAML are gone.
+- Supporting code is TypeScript run directly by Node 22.18+ (hook, lint, tests). Python and PyYAML are gone. The TypeScript toolchain and its lockfile live in `dev/`, so installing the plugin no longer copies 34 MB of dev dependencies into the plugin cache.
 
 ### Responsibilities pass
 

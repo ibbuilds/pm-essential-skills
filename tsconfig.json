@@ -10,7 +10,8 @@
     "verbatimModuleSyntax": true,
     "noUncheckedIndexedAccess": true,
     "skipLibCheck": true,
-    "types": ["node"]
+    "types": ["node"],
+    "typeRoots": ["dev/node_modules/@types"]
   },
   "include": ["hooks", "scripts", "tests"]
 }

@@ -15,6 +15,7 @@ This repository is a Claude Code plugin. Skills live in `skills/<name>/SKILL.md`
 ## Checks
 
 ```sh
+npm ci --prefix dev   # once: TypeScript lives in dev/ so it stays out of the plugin cache
 npm run typecheck
 npm test
 npm run lint
