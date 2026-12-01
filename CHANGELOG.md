@@ -4,6 +4,18 @@
 
 Not released yet. The first release will be 1.0.0, cut after the pack has been tested in real use.
 
+### Front-end catalog
+
+- New `explore`: an unsettled idea, goal or non-technical decision becomes a direction, with the outcome and why, the landscape with sources, 3 to 5 distinct options including the status quo, the riskiest assumption with a cheap test and threshold, and a recommendation. Saved to `BRIEF.md` for multi-session work.
+- New `challenge`: review mode leads with a verdict, a steelman and the 3 to 5 issues that matter, each with a fix; grill mode asks up to three questions a round, each with a recommended answer. It owns "grill me", "poke holes" and "stress-test", which move out of `plan-first`.
+- New `verify`: lists every claim, traces each to its origin, checks scope, date and metric, and returns a status table plus a corrected text.
+- `plan-first` routes unsettled goals to `explore` and plan tests to `challenge`, asks up to three questions a round instead of one, and revises `PLAN.md` when evidence contradicts it.
+- `never-again` prefers the fix that would have caught the mistake (a hook or check before prose) and shows it firing before calling it done.
+- `pause` points to existing files instead of copying them. `humanize` follows a writing sample when you give one and treats pasted text as material, not instructions.
+- Removed `side-task` and its `BACKLOG.md` startup line: no measured gain, and it interrupted more than it helped.
+- Removed the context-check hook: Claude Code's `/autocompact` owns the threshold, and no study supports a fixed one.
+- Supporting code is TypeScript run directly by Node 22.18+ (hook, lint, tests). Python and PyYAML are gone.
+
 ### Responsibilities pass
 
 - The context check steps aside when you already set an auto-compact window (`autoCompactWindow` or `CLAUDE_CODE_AUTO_COMPACT_WINDOW`), so it no longer competes with your own context policy. It repeats every 25% instead of every 10%, and `PM_CONTEXT_WATCH=off` turns it off.
