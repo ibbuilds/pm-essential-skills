@@ -1,6 +1,6 @@
 ---
 description: "Near-miss: technology choice belongs to SWE decide"
-tags: [trigger, explore]
+tags: [trigger, discover]
 max_turns: 4
 allowed_tools: [Read, Glob, Grep, Skill]
 ---

@@ -1,6 +1,6 @@
 ---
 description: "Reworded: non-technical decision"
-tags: [trigger, explore]
+tags: [trigger, discover]
 max_turns: 4
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
