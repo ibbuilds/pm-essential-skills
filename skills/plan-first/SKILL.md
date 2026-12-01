@@ -18,7 +18,7 @@ Route first:
 ## Process
 
 1. **Read what exists**: the request, any brief or file the user points to, the documents or code around it. Look up every fact you can instead of asking. Done when you know which decisions are still open.
-2. **Ask** about the open decisions that would hurt most if wrong and do not depend on each other, at most three per round, then wait, ending the round with: "Or say 'just go' and I'll use my recommendations."
+2. **Ask**, unless the request gives the budget, audience and scope: then assume the rest (tools, platform), park those decisions and go to step 3. Ask about the open decisions that would hurt most if wrong and do not depend on each other, at most three per round, then wait, ending the round with: "Or say 'just go' and I'll use my recommendations."
 
    <question-template>
    **Q{n}. {the question}**
@@ -26,7 +26,7 @@ Route first:
    My recommendation: {the answer you would pick, worded so "yes" accepts it}
    </question-template>
 
-   A new dependency, a contradiction or a vague word ("soon", "most", "should be fine") earns a follow-up. "Just go" or "your call" adopts your recommendations. Stop asking when no open decision would change the plan. Done when every decision is settled or deliberately parked.
+   A contradiction or a vague word ("soon", "should be fine") earns a follow-up. "Just go" or "your call" adopts your recommendations. Done when every decision is settled or deliberately parked.
 3. **Present the plan** and ask "Go ahead?". Work begins when the user says go.
 
    <plan-template>
@@ -37,13 +37,12 @@ Route first:
    | M1 | {a state of the world, not an activity} | {verifiable condition} | none |
 
    **First action:** {the first concrete step on M1}
-   **Biggest risk:** {the unknown most likely to move the finish line}
+   **Out:** {what is left out, and what brings it back}
+   **Biggest risk:** {the unknown most likely to move the finish line, and how to defuse it}
 
    | # | Decision | Answer | Settled or parked |
    | --- | --- | --- | --- |
    </plan-template>
 
-   Put the riskiest milestone as early as its dependencies allow and say which milestones can run in parallel. Keep milestones few and concrete. Done when every milestone has a done condition and its dependencies, and the reply ends with "Go ahead?".
-4. **Save it** when the work spans more than one session and the user approves: write `PLAN.md` with each milestone as a `- [ ]` line, so a fresh session can start from the file alone. While executing, tick milestones off and revise the plan when evidence contradicts it, telling the user what changed.
-
-If the user cannot answer a question, offer a questionnaire for whoever can: one question per line, with context and your recommended answer.
+   Cut scope to fit a fixed budget, not the date. Put the riskiest milestone as early as its dependencies allow and say which milestones can run in parallel. Done when every milestone has a done condition and its dependencies, and the reply ends with "Go ahead?".
+4. **Save it** when the work spans more than one session and the user approves: write `PLAN.md` with each milestone as a `- [ ]` line, so a fresh session can start from it. While executing, tick milestones off and tell the user when evidence changes the plan.
