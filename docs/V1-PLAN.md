@@ -54,6 +54,38 @@ So the front-end skills cannot earn their place on obvious cases with Opus. Thei
 | vraj-ai/skills (Vraj Skills) | Nothing new | Software delivery pipeline; vendors addyosmani and mattpocock. |
 | brandhaug/skills | One idea, no license | A rewrite that swaps one tell for another is not a fix (idea only). |
 | ClaudeHarness, Interlock | Not relevant | Coding harness; file locks for parallel agents. |
+| assimovt/productskills (MIT) | Mechanisms only | 16 skills, ~550 words each, no evals. Worth taking: an evidence ladder for problems (observed behavior above surveys), synthesis that runs nugget → pattern → insight and flags contradictions, the Mom Test applied to interviews ("advancement, not enthusiasm"), and treating RICE scores within 20% as ties. The multiplied 1–5 scores are arbitrary. |
+| yp-talia/product-skills (Apache-2.0) | Mechanisms only | 5 research skills of 1.2k–3.7k words. Each has a rubric (EVAL.md) but no run results, and the evals.json the README cites is missing. Worth taking: source tiers, a negative claim needs several sources or "could not confirm", the insider-contradiction test, and treating inertia as a competitor. |
+| anthropics/skills | Method only | Has no product or planning skills. skill-creator's held-out description tuning and "genuinely tricky" near-misses confirm our trigger suite. doc-coauthoring's fresh-context reader test is a candidate for briefs, to adopt only if a baseline fails. |
+
+## How professionals get from idea to build
+
+Primary sources: Amazon's Working Backwards, Paul Graham and YC, Shape Up, SVPG's four risks and opportunity assessment, Intercom (RICE, job stories), Teresa Torres, The Mom Test, the pre-mortem (Mitchell et al. 1989) and reference-class forecasting. None has controlled outcome evidence apart from the pre-mortem's lab result. All have wide practitioner adoption. The Atlassian Team Playbook and the GitLab handbook are meeting-driven or could not be verified.
+
+The stages recur across sources. Each row shows what Claude does without guidance and where the collection covers it.
+
+| Stage | Claude's default failure | Covered by |
+| --- | --- | --- |
+| Frame the problem for a narrow user | Accepts the user's framing | `discover` step 1, `challenge` premise check |
+| Alternatives, competition, the status quo | Generic, unsourced research; skips doing nothing | `discover` landscape and options |
+| Evidence of demand | Counts praise and stated intent as demand | `discover` (behavior over interest); interviews: candidate |
+| Riskiest assumption and a test with a decision rule | No threshold set in advance | `discover` step 4 |
+| Shaping: appetite, rabbit holes, no-gos | Plans every feature and sets no budget | candidate (scope) |
+| Pre-mortem and outside view | Generic risks | `challenge` |
+| Facts checked against sources | Answers from memory | `verify` |
+| Plan and finish line | Starts without one | `plan-first` |
+| Prioritizing many items | Invents RICE numbers with false precision | candidate (prioritize) |
+
+Gap baselines (2026-11-30): candidate cases were run with and without the plugin, 3 runs per arm, on Opus 5.5 and Haiku 5.5.
+
+| Candidate | Opus without | Haiku without | Verdict |
+| --- | --- | --- | --- |
+| Interview guide (freelance invoicing) | 0/3 | 0/3 | Real gap. Both models know the Mom Test, yet they slip in price questions, magic-wand questions or a pitch before the close (Haiku more often). Added as the `discover` branch `INTERVIEWS.md`, not as a new skill. |
+| Interview synthesis (6 notes, flattering compliments) | 3/3 | 3/3 | No skill needed: both models separate behavior from praise without help. |
+| Prioritization (RICE, one hard deadline) | 2/3 | 0/3 | No skill. All runs treat the deadline as mandatory and mark the guesses. Every failure was a grader nitpick: the deadline item still got a row in the score table. |
+| Scope cut (13 features, two weekends) | 3/3 | 1/3 | No new skill. Kept as `plan-first-behavior-2` to catch regressions, because the Opus run with the plugin scored 2/3. |
+
+Rejected as separate skills: competitive analysis (covered by the `discover` landscape), PR/FAQ one-pagers and success metrics (both fit inside the `discover` brief), and opportunity trees and weekly interviewing cadences (team rituals).
 
 ## Eval phase (next)
 
