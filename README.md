@@ -4,7 +4,7 @@ A Claude Code plugin for the thinking that comes before and around the work: dec
 
 Each skill starts on its own when the situation fits, and you can call one by name, such as `/pm-essential-skills:challenge`. It works for any kind of work, not only code. It pairs with [SWE Essential Skills](https://github.com/ibbuilds/swe-essential-skills), which owns specs, technology choices and the software lifecycle.
 
-**Status:** pre-release (0.9.0). The eval suite is being rebuilt to grade outcomes; results will be published here when it has run.
+**Status:** pre-release (0.9.0). On Claude Opus 5.5, every skill beats Claude without the plugin on at least one outcome-graded case (14 of 18 behavior cases improve, 4 tie, none get worse), and all 67 trigger cases fire or stay silent as intended, 3 runs each. Full table: [evals/RESULTS.md](evals/RESULTS.md). Sonnet 5.5 and Haiku 5.5 runs come before 1.0.0.
 
 ## Install
 

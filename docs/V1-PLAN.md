@@ -1,6 +1,6 @@
 # PM Essential Skills v1: decisions and remaining work
 
-Updated 2026-11-30. The catalog, hook and tooling are implemented. The eval phase below is next.
+Updated 2026-11-30. The catalog, hook and tooling are implemented. Opus 5.5 evals are done ([evals/RESULTS.md](../evals/RESULTS.md)): 14 of 18 behavior cases improve over the baseline, 4 tie, none regress; 67 of 67 trigger cases pass. Lessons: asking before answering made `discover` worse (fixed: brief first, questions at the end); run evals with TMP outside the repo, or the sandbox blocks writes. Next: Sonnet 5.5 and Haiku 5.5, then decide on the four tied cases.
 
 ## Catalog
 

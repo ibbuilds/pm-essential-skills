@@ -16,6 +16,7 @@ Not released yet. The first release will be 1.0.0, cut after the pack has been t
 - Trigger phrases that collided with SWE Essential Skills or built-ins were removed ("verify", "double-check", "sanity check", "what went wrong", "from now on, always").
 - Removed `side-task` and its `BACKLOG.md` startup line: no measured gain, and it interrupted more than it helped.
 - Removed the context-check hook: Claude Code's `/autocompact` owns the threshold, and no study supports a fixed one.
+- Evals grade outcomes instead of the skill's format, cover every front-end skill, and keep a holdout set of trigger cases. `npm run eval:summary` writes [evals/RESULTS.md](evals/RESULTS.md).
 - Supporting code is TypeScript run directly by Node 22.18+ (hook, lint, tests). Python and PyYAML are gone.
 
 ### Responsibilities pass
