@@ -83,7 +83,7 @@ Gap baselines (2026-11-30): candidate cases were run with and without the plugin
 | Interview guide (freelance invoicing) | 0/3 | 0/3 | Real gap. Both models know the Mom Test, yet they slip in price questions, magic-wand questions or a pitch before the close (Haiku more often). Added as the `discover` branch `INTERVIEWS.md`, not as a new skill. |
 | Interview synthesis (6 notes, flattering compliments) | 3/3 | 3/3 | No skill needed: both models separate behavior from praise without help. |
 | Prioritization (RICE, one hard deadline) | 2/3 | 0/3 | No skill. All runs treat the deadline as mandatory and mark the guesses. Every failure was a grader nitpick: the deadline item still got a row in the score table. |
-| Scope cut (13 features, two weekends) | 3/3 | 1/3 | No new skill. Kept as `plan-first-behavior-2` to catch regressions, because the Opus run with the plugin scored 2/3. |
+| Scope cut (13 features, two weekends) | 3/3 | 1/3 | No new skill. Kept as `plan-first-behavior-3` to catch regressions, because the Opus run with the plugin scored 2/3. |
 
 Rejected as separate skills: competitive analysis (covered by the `discover` landscape), PR/FAQ one-pagers and success metrics (both fit inside the `discover` brief), and opportunity trees and weekly interviewing cadences (team rituals).
 

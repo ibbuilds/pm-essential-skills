@@ -1,6 +1,6 @@
 ---
 description: "Behavior: an MVP feature list is cut to a time budget with explicit no-gos and risks."
-tags: [behavior, scope]
+tags: [behavior, plan-first]
 max_turns: 6
 allowed_tools: [Read, Glob, Grep, Skill]
 ---
