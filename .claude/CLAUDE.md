@@ -15,12 +15,13 @@ This repository is a Claude Code plugin. Skills live in `skills/<name>/SKILL.md`
 ## Checks
 
 ```sh
-python scripts/lint_skills.py
-python -m unittest discover -s tests
-claude plugin validate . --strict
+npm run typecheck
+npm test
+npm run lint
+npm run validate
 claude plugin eval . --case <case> --runs 3 --ablation with-without --scaffold --allow-tools Write --judge-model sonnet --no-publish --max-cost-usd 2
 ```
 
 Write, Bash, WebSearch and WebFetch only run in an eval when `--allow-tools` grants them, even if the case lists them. Granting Bash fails on machines where the sandbox cannot inspect every PATH directory; grant only what the case needs. The default Haiku judge is noisy on writing-quality graders; use Sonnet for behavior cases.
 
-On Windows use `py -3` for `python`, and run evals from PowerShell after `$env:Path = 'C:\Program Files\Git\bin;' + $env:Path`, or every `setup.sh` scaffold fails with "bash not in PATH". `--case` takes one glob; repeat the command per skill. Model-backed evals spend real usage: always pass `--max-cost-usd` and run only the cases you changed.
+On Windows, run evals from PowerShell after `$env:Path = 'C:\Program Files\Git\bin;' + $env:Path`, or every `setup.sh` scaffold fails with "bash not in PATH". `--case` takes one glob; repeat the command per skill. Model-backed evals spend real usage: always pass `--max-cost-usd` and run only the cases you changed.
