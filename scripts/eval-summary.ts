@@ -15,6 +15,7 @@ export type Row = {
   delta: number | null;
   costUsd: number;
   secondsPerRun: number;
+  errors: number;
 };
 
 function rate(runs: Run[] | undefined): { text: string; value: number | null } {
@@ -39,6 +40,7 @@ export function rows(aggregate: Aggregate): Row[] {
       delta: w.value !== null && wo.value !== null ? w.value - wo.value : null,
       costUsd: cost,
       secondsPerRun: seconds,
+      errors: all.filter((r) => r.error).length,
     };
   });
 }
@@ -62,6 +64,12 @@ export function markdown(all: Row[]): string {
   return lines.join("\n") + "\n";
 }
 
+/** A result with no errored runs beats one with errors; otherwise the later run wins. */
+export function better(a: { at: string; row: Row }, b: { at: string; row: Row }): boolean {
+  if ((a.row.errors === 0) !== (b.row.errors === 0)) return a.row.errors === 0;
+  return a.at > b.at;
+}
+
 function findAggregates(path: string): string[] {
   if (!existsSync(path)) return [];
   if (statSync(path).isFile()) return path.endsWith("aggregate-result.json") ? [path] : [];
@@ -73,7 +81,7 @@ if (import.meta.main) {
   const outIndex = args.indexOf("--out");
   const out = outIndex >= 0 ? args[outIndex + 1] : undefined;
   const inputs = outIndex >= 0 ? args.filter((_, i) => i !== outIndex && i !== outIndex + 1) : args;
-  // Latest result per case and model wins, so a re-run replaces an older one.
+  // Latest clean result per case and model wins, so a re-run replaces an older or failed one.
   const latest = new Map<string, { at: string; row: Row }>();
   for (const file of inputs.flatMap(findAggregates)) {
     const aggregate = JSON.parse(readFileSync(file, "utf8")) as Aggregate;
@@ -82,7 +90,8 @@ if (import.meta.main) {
       if (!existsSync(join("evals", row.case))) continue;
       const key = `${row.case}\u0000${row.model}`;
       const seen = latest.get(key);
-      if (!seen || seen.at < aggregate.startedAt) latest.set(key, { at: aggregate.startedAt, row });
+      const next = { at: aggregate.startedAt, row };
+      if (!seen || better(next, seen)) latest.set(key, next);
     }
   }
   const text = markdown([...latest.values()].map((v) => v.row));

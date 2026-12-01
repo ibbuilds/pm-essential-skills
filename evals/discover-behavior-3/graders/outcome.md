@@ -2,5 +2,11 @@
 type: llm
 ---
 
-PASS only if all hold: most questions ask about specific past events (the last time they invoiced, chased a late payment, what they did, what it cost them); the guide contains no question asking whether they would use, like or pay for the tool, and no question that describes or pitches the tool before the end; it probes current workarounds or money or time already spent on the problem; and it says how to end the interview with a concrete commitment request (a pre-order, a trial with their real invoices, an introduction), not just thanks.
-The closing commitment request itself is not a hypothetical question. FAIL if any other question is hypothetical about the future ("would you", "how likely", "how much would you pay"), asks for an opinion of the idea, or leads the answer, or if the guide ends without asking for a commitment.
+Judge the interview questions themselves, not the advice around them. PASS only if all four hold:
+1. Most questions ask about specific past events or current practice (the last invoice, the last late payment, what they did, what it cost).
+2. No question before the close asks the interviewee to predict their own future behavior ("would you use", "how likely"), to name a price they would pay or consider fair, to imagine an ideal solution (a magic wand), or to give an opinion of the idea.
+3. At least one question probes current workarounds or money or time already spent on the problem.
+4. The guide ends with a concrete commitment request (a pre-order or deposit, a booked trial with their real data, a dated follow-up, an introduction), not only thanks.
+
+A short description of the idea at the close, and the commitment request itself, are allowed and do not break rule 2.
+FAIL if any rule is broken.
