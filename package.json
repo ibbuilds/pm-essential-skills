@@ -9,7 +9,8 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test \"tests/**/*.test.ts\"",
     "lint": "node scripts/lint.ts",
-    "validate": "claude plugin validate . --strict"
+    "validate": "claude plugin validate . --strict",
+    "eval:summary": "node scripts/eval-summary.ts tmp/eval-runs --out evals/RESULTS.md"
   },
   "devDependencies": {
     "@types/node": "26.6.11",
