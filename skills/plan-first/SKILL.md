@@ -1,6 +1,6 @@
 ---
 name: plan-first
-description: 'Plan before work. Use when the user asks for something that takes several steps (build, organize, launch, move, set up, write, research) without an agreed plan and finish line, or says "break this down", "where do I start", "what are the steps", "what''s the order of things", "make a plan", "roadmap", even when the request looks clear enough to start right away. Not for testing an existing plan (challenge).'
+description: 'Plan before work. Use when the user asks for something that takes several steps (a launch, an event, a move, a project or roadmap, a research effort, a long document) without an agreed plan and finish line, or says "break this down", "where do I start", "what are the steps", "what''s the order of things", "make a plan", "roadmap", even when the request looks clear enough to start right away. Not for testing an existing plan (challenge).'
 metadata:
   type: technique
 ---
@@ -10,15 +10,15 @@ metadata:
 Agree the finish line before doing the work. Skip this when the request names what to change and what done looks like, when the user hands over a concrete plan to run, and for the next step of already agreed work.
 
 Route first:
-- The goal itself is unsettled (whether to do it, which direction): call the Skill tool with `explore`.
+- The goal itself is unsettled (whether to do it, which direction): call the Skill tool with `discover`.
 - The user wants an existing plan tested or to be grilled on it: call the Skill tool with `challenge`.
 - A software feature, when the Skill tool lists `swe-essential-skills:spec`: call it instead; it owns specs for code. To split a spec into tickets, call `swe-essential-skills:tickets` when listed.
-- A `BRIEF.md` from `explore` exists: start from it.
+- A `BRIEF.md` from `discover` exists: start from it.
 
 ## Process
 
 1. **Read what exists**: the request, any brief or file the user points to, the documents or code around it. Look up every fact you can instead of asking. Done when you know which decisions are still open.
-2. **Ask** about the open decisions that would hurt most if wrong and do not depend on each other, at most three per round, then wait:
+2. **Ask** about the open decisions that would hurt most if wrong and do not depend on each other, at most three per round, then wait, ending the round with: "Or say 'just go' and I'll use my recommendations."
 
    <question-template>
    **Q{n}. {the question}**
@@ -30,7 +30,7 @@ Route first:
 3. **Present the plan** and ask "Go ahead?". Work begins when the user says go.
 
    <plan-template>
-   **Finish line:** {checkable end state, date}
+   **Finish line:** {checkable end state, who judges it done}{, date if one exists}
 
    | # | Milestone | Done when | Needs |
    | --- | --- | --- | --- |
@@ -43,7 +43,7 @@ Route first:
    | --- | --- | --- | --- |
    </plan-template>
 
-   Put the riskiest milestone as early as its dependencies allow and say which milestones can run in parallel. Keep milestones few and concrete; add no phases for their own sake. Done when every milestone has a done condition and its dependencies, and the reply ends with "Go ahead?".
+   Put the riskiest milestone as early as its dependencies allow and say which milestones can run in parallel. Keep milestones few and concrete. Done when every milestone has a done condition and its dependencies, and the reply ends with "Go ahead?".
 4. **Save it** when the work spans more than one session and the user approves: write `PLAN.md` with each milestone as a `- [ ]` line, so a fresh session can start from the file alone. While executing, tick milestones off and revise the plan when evidence contradicts it, telling the user what changed.
 
 If the user cannot answer a question, offer a questionnaire for whoever can: one question per line, with context and your recommended answer.

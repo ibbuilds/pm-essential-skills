@@ -1,6 +1,6 @@
 ---
 name: pause
-description: 'Pause and resume. Use when the user says "pause", "hand off", "handoff", "save where we are", "pick this up tomorrow", "I have to stop", "continue in a new chat" or "this chat is getting long", or when a context check says the conversation is past its budget, even when the work feels nearly finished and a quick summary in chat seems enough.'
+description: 'Pause and resume. Use when the user says "pause", "hand off", "handoff", "save where we are", "pick this up tomorrow", "I have to stop", "continue in a new chat" or "this chat is getting long", even when the work feels nearly finished and a quick summary in chat seems enough.'
 metadata:
   type: technique
 ---
