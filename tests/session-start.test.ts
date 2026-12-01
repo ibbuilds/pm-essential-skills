@@ -8,6 +8,8 @@ import { commitsSince } from "../hooks/session-start.ts";
 
 const HOOK = join(import.meta.dirname, "..", "hooks", "session-start.ts");
 const HAS_GIT = spawnSync("git", ["--version"]).status === 0; // runtime-allow: environment guard
+// The temp dir can sit inside a repository (some sandboxes point TMP there); stop git from finding it.
+process.env.GIT_CEILING_DIRECTORIES = tmpdir();
 
 type Output = { systemMessage: string; hookSpecificOutput: { hookEventName: string; additionalContext: string } };
 

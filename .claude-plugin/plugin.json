@@ -2,7 +2,7 @@
   "name": "pm-essential-skills",
   "displayName": "pm-essential-skills",
   "version": "0.9.0",
-  "description": "Skills that make Claude plan before it works, keep one task per session, get unstuck, hand off cleanly, make repeated corrections stick and write like a person.",
+  "description": "Skills for the thinking before and around the work: discover what is worth doing, challenge ideas and plans, verify facts against sources, plan to a clear finish line, get unstuck, hand off cleanly, make corrections stick and write like a person.",
   "author": {
     "name": "ibbuilds",
     "url": "https://github.com/ibbuilds"
@@ -12,10 +12,10 @@
   "license": "MIT",
   "keywords": [
     "skills",
+    "discovery",
+    "critical-thinking",
+    "fact-checking",
     "planning",
-    "context",
-    "handoff",
-    "focus",
-    "tokens"
+    "handoff"
   ]
 }
