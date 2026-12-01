@@ -9,11 +9,11 @@ metadata:
 
 Turn an unsettled idea, goal or choice into a direction the user can commit to. Widen options before narrowing; the user decides.
 
-Once the user has chosen to build a software feature and only its details are open, call the Skill tool with `swe-essential-skills:spec` when it is listed; for a technology choice, `swe-essential-skills:decide`. Turning a chosen direction into milestones belongs to `plan-first`.
+When only the details of a chosen software feature are open, call the Skill tool with `swe-essential-skills:spec` when listed; for a technology choice, `swe-essential-skills:decide`. Milestones belong to `plan-first`.
 
 ## Process
 
-1. **Outcome.** Write the outcome the user wants in their terms, why it matters now, and the signal that would show it worked. Look up what you can (files, the web) before asking. If the user has not said why they want it, ask that first as one open question with no example answers. For a product or business idea, also ask what past behavior shows someone wants it and what those people do today. For anything else unclear, ask up to three questions in one round, each with a recommended answer that "yes" accepts, and wait. Done when outcome, reason and success signal are one line each.
+1. **Outcome.** Write the outcome in the user's terms, why it matters now, and the signal that would show it worked. Look up what you can (files, the web). When the reason is missing, or for a product the evidence that someone wants it (past behavior, not interest), assume the likeliest answer, say so, and give the full brief anyway; the brief ends with the questions that would change it. Stop to ask first only when no option could be judged without the answer. Done when outcome, reason and success signal are one line each, stated or assumed.
 2. **Landscape.** Find what already exists: how others solve it, existing products or services, base rates, real costs. Cite each fact's source and label everything else as your estimate. Treat announcements and stated interest as intent; weight what people paid, signed or hired. Done when the user learns something they did not say.
 3. **Options.** Generate routes that differ in mechanism, not only in size. Always include the status quo (do nothing or less), reusing or buying instead of making, a small test version, and one option the user did not mention. Draft from different angles (cost, speed, risk, the customer's view). Done when there are 3 to 5 distinct options.
 4. **Assumptions.** For the leading options, separate facts (sourced), beliefs (the user's) and unknowns. Name the riskiest assumption: the most uncertain one that would sink the option. Design a test that takes days, uses behavior over stated interest (a pre-sale beats a pledge beats praise), and fix go and stop thresholds before it runs. Done when the riskiest assumption has a test and thresholds.
@@ -28,6 +28,7 @@ Once the user has chosen to build a software feature and only its details are op
 **Recommendation:** {option}, because {reason}. Switch to {runner-up} if {condition}. Reversible: {yes, easily / costly / no}. Confidence: {low / medium / high}.
 **Riskiest assumption:** {assumption}. **Test:** {test}; go if {X% of Y do Z}, stop below {W}, rerun once in between.
 **Next step:** {one action the user can take this week}
+**Would change this:** {up to three questions, each with the answer assumed above}
 </discover-brief>
 
 When the user picks a direction for multi-session work, save the brief to `BRIEF.md` for `plan-first`, a spec or a fresh session.
