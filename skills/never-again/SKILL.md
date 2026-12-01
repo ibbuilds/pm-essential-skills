@@ -14,12 +14,14 @@ A repeated correction or a retro becomes one durable change, applied only after 
 A first correction ("use pnpm, not npm") needs no skill: comply. Use this section when the user corrects the same thing again, in any wording.
 
 1. Do the corrected task first, as the user now asks. Done when the reply carries the corrected result.
-2. Pick the destination from the table. Done when exactly one destination is chosen.
+2. Pick the destination from the table: the cheapest one that would have stopped this exact mistake. A check that fails loudly beats a line of prose, and prose already ignored once will be ignored again. Done when exactly one destination is chosen and you can say how it would have caught this instance.
 3. Check the existing file first. If a line already covers it, replace or merge that line, or move up to a hook; never append a duplicate. Done when the change is a merge or a new line that nothing covers.
-4. Add one short offer at the end of the reply, with the exact line or snippet, ending "Add it?". Done when the offer fits in a few lines.
-5. Apply only after a yes.
+4. Add one short offer at the end of the reply, with the exact line or snippet and one line on how it would have caught this case, ending "Add it?". Done when the offer fits in a few lines.
+5. Apply only after a yes. For a hook or check, run it once against the mistake (for example, the blocked command) and show it fires. Done when the user has seen it work.
 
 ## Destinations
+
+Cheapest durable form first: make the mistake impossible, then catch it automatically, then write it down.
 
 | Situation | Destination |
 | --- | --- |

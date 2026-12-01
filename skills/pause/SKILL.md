@@ -31,7 +31,7 @@ A **handoff** is a file that lets a fresh session, with no memory of this one, c
    **Open questions:** {what the user still has to decide, or "none"}
    </handoff-template>
 
-   Point to secrets by where they live, such as "the Stripe key in `.env`", and never copy their values. Point to logs and long outputs by path. In a git repository, add `HANDOFF.md` to `.git/info/exclude` unless git already ignores it. Done when every field is filled.
+   Point to what already lives in files (`BRIEF.md`, `PLAN.md`, specs, commits, notes) by path instead of copying it. Point to secrets by where they live, such as "the Stripe key in `.env`", and never copy their values. Point to logs and long outputs by path. In a git repository, add `HANDOFF.md` to `.git/info/exclude` unless git already ignores it. Done when every field is filled.
 4. End your reply with these lines:
 
    <handoff-reply>
