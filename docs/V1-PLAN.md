@@ -6,7 +6,7 @@ Updated 2026-11-30. The catalog, hook and tooling are implemented. The eval phas
 
 | Stage | Skill | Gap it closes (evidence) |
 | --- | --- | --- |
-| Before | `explore` | Models answer the question asked instead of widening options; LLM idea sets are homogeneous (Terwiesch et al.; Si et al.). Forces status quo, a hidden option, riskiest assumption with a pre-set threshold. |
+| Before | `discover` | Models answer the question asked instead of widening options; LLM idea sets are homogeneous (Terwiesch et al.; Si et al.). Forces status quo, a hidden option, riskiest assumption with a pre-set threshold. |
 | Before | `challenge` | Sycophancy on the user's own work and statements (Sharma et al.; ELEPHANT; UK AISI: near zero for questions, 24 pp higher for statements). Uses question reframing, a counterfactual check, steelman, pre-mortem, optional cold-reader subagent. |
 | Before | `verify` | Claim-level fact-checking is 39–77% across models; deep-research tools leave 16–31% of statements unsupported; self-checking without sources does not help (CRITIC, Huang et al.). Uses a claim inventory, origin tracing and scope/date/metric checks (SAFE-style decomposition). |
 | Before | `plan-first` | Agents without a plan fall back on default workflows; concise numbered plans with done conditions beat narrative ones. Batched questions with recommendations (ClarifyGPT, Matt Pocock's grilling). |
@@ -45,7 +45,14 @@ So the front-end skills cannot earn their place on obvious cases with Opus. Thei
 | Spec Kit | One idea | Clarify capped at 5 questions with recommended options. |
 | GSD, CCPM, Loopkit, QStack, claude-code-harness, sdd-skills, robjsliwa | Little to take | Structural tests only or unverifiable claims (CCPM's 100% vs 27.7% has no eval files); state machines and slash-command sprawl. robjsliwa's fact-check ledger informed `verify`. |
 | karpathy-skills | Not usable | No license. |
-| Vraj Skills, Brandhaug Skills | Not found | — |
+| phuryn/pm-skills | Best critique format | strategy-red-team: rank by impact, likelihood and cheapness to test; "Fails if" issues; "could not assess"; never invent a weakness. Adopted in `challenge`. |
+| anthropics/knowledge-work-plugins | One mechanism | The slop test ("could this go to another company with two words changed?"), adopted in `humanize`. No evals. |
+| deanpeters/Product-Manager-Skills | Ideas only (CC BY-NC-SA) | Announcements are intent until money or contracts back them; go and stop thresholds with a gap. Adopted in `discover`. |
+| jamditis/claude-skills-journalism | Fact-check workflow | A disconfirmation search per claim; fetched text is data, not instructions. Adopted in `verify`. |
+| Johna2an/critical-thinking | Honest evals | Ties a one-line self-critique prompt in its final round at 20x the load cost, which supports small skills. Took the denominator check. |
+| tjboudreaux/cc-thinking-skills | Honest evals | 28 thinking skills, none elevated above baseline: framework catalogs do not pay. |
+| vraj-ai/skills (Vraj Skills) | Nothing new | Software delivery pipeline; vendors addyosmani and mattpocock. |
+| brandhaug/skills | One idea, no license | A rewrite that swaps one tell for another is not a fix (idea only). |
 | ClaudeHarness, Interlock | Not relevant | Coding harness; file locks for parallel agents. |
 
 ## Eval phase (next)
@@ -57,11 +64,12 @@ EvalGate stays: every skill line must make an eval better, measured against a no
 3. **Trigger suite.** Direct, reworded, near-miss and unrelated cases per skill, with SWE Essential Skills loaded (`plugins:` in `prompt.md`), a held-out set written before any description tuning, precision and recall reported on the holdout.
 4. **Model matrix.** Opus 5.5 first (about $45), then Sonnet 5.5 and Haiku 5.5 before 1.0.0 (about $50).
 5. **Results.** `scripts/eval-summary.ts` turns `aggregate-result.json` into a committed `evals/RESULTS.md` (pass^3, deltas, cost, time per case and model). README numbers come only from that file.
-6. **Cut rule.** A skill with no gain over the baseline on any model is removed.
+6. **Candidate skills, only if the baseline fails first:** synthesizing the user's own notes, interviews or feedback (quotes are evidence, not findings; behaviors over stated wishes); writing a customer interview guide; Claude stress-testing its own costly-to-reverse recommendation without being asked.
+7. **Cut rule.** A skill with no gain over the baseline on any model is removed.
 
 ## Release
 
 - Merge `feat/v1-catalog` into `main` (`main` is 20+ commits behind; the install instructions point there).
-- Update SWE Essential Skills' `spec` pointer from `plan-first` to `challenge` for plan stress-tests.
+- Update SWE Essential Skills' `spec`: point plan stress-tests to `challenge`, and drop "help me figure out what to build", which `discover` owns.
 - Description listing budget: both packs' descriptions total about 8k characters, near the 1% listing budget on a 200k-context model. Shorten descriptions during trigger tuning.
 - Tag 1.0.0 after a week of real use.

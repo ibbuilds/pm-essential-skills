@@ -19,10 +19,10 @@ The skills need nothing else. The handoff hook needs [Node.js](https://nodejs.or
 
 ## Before the work
 
-### explore: decide what is worth doing
+### discover: decide what is worth doing
 
-- **Starts when:** you have an idea, a goal or a choice that isn't settled: "I'm thinking about opening a second location", "should I take the startup offer", "what are my options".
-- **You get:** the outcome and why it matters, what already exists out there (with sources), 3 to 5 genuinely different options including doing nothing, the riskiest assumption with a cheap test and a pass threshold, and a recommendation that says what would make it switch. Saved to `BRIEF.md` when the work will span sessions.
+- **Starts when:** you have an idea, a goal or a choice that isn't settled: "I'm thinking about opening a second location", "is this app worth building", "should I take the startup offer", "what are my options".
+- **You get:** first the question of why you want it (and, for a product, what evidence says people want it), then the outcome and why it matters, what already exists out there (with sources), 3 to 5 genuinely different options including doing nothing, the riskiest assumption with a cheap test and a pass threshold, and a recommendation that says what would make it switch. Saved to `BRIEF.md` when the work will span sessions.
 
 ### challenge: find the holes while they're cheap
 
@@ -51,7 +51,7 @@ The skills need nothing else. The handoff hook needs [Node.js](https://nodejs.or
 | You ask | Handled by |
 | --- | --- |
 | Technology choice: "Postgres or MySQL?" | SWE `decide` |
-| A software feature or PRD | SWE `spec` (this pack hands over when it's installed) |
+| Details of a software feature you've decided to build, or a PRD | SWE `spec` (this pack hands over when it's installed; whether to build it stays with `discover`) |
 | A code bug that needs a reproduction | SWE `diagnose`, called by `unstuck` |
 
 [docs/RUNTIME.md](docs/RUNTIME.md) lists every boundary, what was removed and why, and the Claude Code built-ins this pack leaves alone.
@@ -85,6 +85,8 @@ Ideas adapted from these sources, with the text rewritten:
 - [EveryInc compound-engineering](https://github.com/EveryInc/compound-engineering-plugin) (MIT) and [gstack](https://github.com/garrytan/gstack) (MIT): pressure-testing demand, evidence of behavior over stated interest.
 - [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD) (MIT) and [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT): cold-reader critique, claim ledgers with independent sources.
 - [HumanLayer](https://github.com/humanlayer/humanlayer) (Apache-2.0): handoffs with dead ends, re-verifying state on resume.
+- [Paweł Huryn's pm-skills](https://github.com/phuryn/pm-skills) (MIT): red-team issues framed as "fails if", ranked by how cheaply they can be tested.
+- [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) (Apache-2.0), [jamditis/claude-skills-journalism](https://github.com/jamditis/claude-skills-journalism) (MIT) and [Dean Peters' Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills) (ideas only): the slop test, disconfirmation searches, intent versus commitment.
 - [dietrichgebert/ponytail](https://github.com/dietrichgebert/ponytail) (MIT): paired with/without benchmarks that measure correctness alongside the target.
 - Research: [Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents); UK AISI on question reframing against sycophancy ([arXiv 2602.23971](https://arxiv.org/abs/2602.23971)); [SAFE long-form factuality](https://arxiv.org/abs/2403.18802); [Chroma, Context Rot](https://www.trychroma.com/research/context-rot).
 

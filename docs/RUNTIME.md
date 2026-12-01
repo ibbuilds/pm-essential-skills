@@ -20,9 +20,9 @@ PM Essential Skills teaches Claude ways of working. It ships one hook, and only 
 
 | Situation | Owner |
 | --- | --- |
-| Unsettled idea, goal or non-technical decision (business, career, money, strategy) | `explore` |
+| Unsettled idea, goal or decision, including whether an app or feature is worth building (business, product, career, money, strategy) | `discover` |
 | Technology choice ("Postgres or MySQL?", "which queue?") | `swe-essential-skills:decide` |
-| Software feature with open product decisions, spec or PRD | `swe-essential-skills:spec` (`explore` and `plan-first` hand over when it is installed) |
+| Details of a software feature the user has chosen to build, spec or PRD | `swe-essential-skills:spec` (`discover` and `plan-first` hand over when it is installed) |
 | Settled goal that needs steps and a finish line | `plan-first` |
 | Splitting a spec into tickets | `swe-essential-skills:tickets` |
 | Testing an idea, plan, decision, conclusion or draft; "grill me" | `challenge` |
@@ -31,7 +31,9 @@ PM Essential Skills teaches Claude ways of working. It ships one hook, and only 
 | Code or config change is finished | `swe-essential-skills:done` |
 | Handoffs, repeated corrections, writing that sounds human | `pause`, `never-again`, `humanize` |
 
-Every hand-off to the other pack is conditional ("when the Skill tool lists ..."), so both packs work alone. One stale pointer remains on the SWE side: its `spec` skill sends plan stress-tests to `pm-essential-skills:plan-first`, which now routes them to `challenge`. Update that line in SWE Essential Skills to `pm-essential-skills:challenge`.
+Every hand-off to the other pack is conditional ("when the Skill tool lists ..."), so both packs work alone. Two lines on the SWE side are out of date: its `spec` description claims "help me figure out what to build", which is `discover`'s job, and sends plan stress-tests to `pm-essential-skills:plan-first` instead of `pm-essential-skills:challenge`.
+
+Phrases this pack leaves to others to avoid double triggers: "verify it" and "make sure it works" (SWE `done`), "what went wrong in prod" (SWE `incident`), "from now on, always" (Claude Code settings and auto memory), code review (`/code-review`).
 
 ## Built-ins this pack leaves alone
 
