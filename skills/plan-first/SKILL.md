@@ -1,32 +1,33 @@
 ---
 name: plan-first
-description: 'Plan before work. Use when the user asks for anything that takes more than one step (build, change, improve, research, write, organize, move, launch) without a plan and a clear finish line, or says "grill me", "poke holes in this", "what am I missing", "stress-test my plan", "break this down", "where do I start", "what are the steps" or "what''s the order of things", even when the request looks clear enough to start right away.'
+description: 'Plan before work. Use when the user asks for something that takes several steps (build, organize, launch, move, set up, write, research) without an agreed plan and finish line, or says "break this down", "where do I start", "what are the steps", "what''s the order of things", "make a plan", "roadmap", even when the request looks clear enough to start right away. Not for testing an existing plan (challenge).'
 metadata:
   type: technique
 ---
 
 # Plan first
 
-Agree the finish line before doing the work. Skip this when the request names what to change and what done looks like, for a concrete plan the user says to run, and for the next step of already agreed work.
+Agree the finish line before doing the work. Skip this when the request names what to change and what done looks like, when the user hands over a concrete plan to run, and for the next step of already agreed work.
 
-When the request is a software feature and the Skill tool lists `swe-essential-skills:spec`, call the Skill tool with `swe-essential-skills:spec` instead: it owns specs for code. To split an existing spec into tickets, call the Skill tool with `swe-essential-skills:tickets` when it is listed.
+Route first:
+- The goal itself is unsettled (whether to do it, which direction): call the Skill tool with `explore`.
+- The user wants an existing plan tested or to be grilled on it: call the Skill tool with `challenge`.
+- A software feature, when the Skill tool lists `swe-essential-skills:spec`: call it instead; it owns specs for code. To split a spec into tickets, call `swe-essential-skills:tickets` when listed.
+- A `BRIEF.md` from `explore` exists: start from it.
 
 ## Process
 
-1. Read what exists: the request, any plan or file the user points to, the documents or code around it. Look up every fact you can instead of asking. Done when you know which decisions are still open.
-2. Ask about the open decision that would hurt most if it were wrong. One sentence with one question mark, answerable in a line. Save every follow-up for a later turn.
+1. **Read what exists**: the request, any brief or file the user points to, the documents or code around it. Look up every fact you can instead of asking. Done when you know which decisions are still open.
+2. **Ask** about the open decisions that would hurt most if wrong and do not depend on each other, at most three per round, then wait:
 
    <question-template>
    **Q{n}. {the question}**
-   Why it matters: {what goes wrong if this answer is wrong, in one sentence}
-   My recommendation: {the answer you would pick, and why}
+   Why it matters: {what goes wrong if this answer is wrong}
+   My recommendation: {the answer you would pick, worded so "yes" accepts it}
    </question-template>
 
-   Done when the recommendation is the last line of your message, with no preview of later questions, and you are waiting for the answer.
-3. Follow the answer's branch. A new dependency, a contradiction with an earlier answer, or a vague word such as "soon", "most" or "should be fine" earns the next question. If the user says "just go" or "your call", adopt your recommendations. Stop asking when no remaining open decision would change the plan. Done when every branch is settled or deliberately parked.
-4. Close with the result:
-   - The user had no plan: present one and ask "Go ahead?". Work begins when the user says go.
-   - The user asked you to challenge their plan: give the decision table and the first action.
+   A new dependency, a contradiction or a vague word ("soon", "most", "should be fine") earns a follow-up. "Just go" or "your call" adopts your recommendations. Stop asking when no open decision would change the plan. Done when every decision is settled or deliberately parked.
+3. **Present the plan** and ask "Go ahead?". Work begins when the user says go.
 
    <plan-template>
    **Finish line:** {checkable end state, date}
@@ -42,7 +43,7 @@ When the request is a software feature and the Skill tool lists `swe-essential-s
    | --- | --- | --- | --- |
    </plan-template>
 
-   Put the riskiest milestone as early as its dependencies allow, and say which milestones can run in parallel. Done when every milestone has a done condition and its dependencies, and a new plan ends with "Go ahead?".
-5. When the work spans more than one session and the user approves the plan, save it to `PLAN.md` with each milestone as a `- [ ]` line, so a fresh session can start from the file alone.
+   Put the riskiest milestone as early as its dependencies allow and say which milestones can run in parallel. Keep milestones few and concrete; add no phases for their own sake. Done when every milestone has a done condition and its dependencies, and the reply ends with "Go ahead?".
+4. **Save it** when the work spans more than one session and the user approves: write `PLAN.md` with each milestone as a `- [ ]` line, so a fresh session can start from the file alone. While executing, tick milestones off and revise the plan when evidence contradicts it, telling the user what changed.
 
 If the user cannot answer a question, offer a questionnaire for whoever can: one question per line, with context and your recommended answer.
