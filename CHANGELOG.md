@@ -1,22 +1,22 @@
 # Changelog
 
-## Unreleased (0.9.0)
+## 1.0.0 (2026-12-01)
 
-Not released yet. The first release will be 1.0.0, cut after the pack has been tested in real use.
+First release. Seven skills for the work before and around building: `discover`, `challenge`, `verify`, `plan-first`, `unstuck`, `pause`, `never-again`, plus `humanize` for writing. Evaluated on Opus 5.5, Sonnet 5.5 and Haiku 5.5 ([evals/RESULTS.md](evals/RESULTS.md)).
 
 ### Front-end catalog
 
-- New `discover`: an unsettled idea, goal or decision, including whether an app or feature is worth building, becomes a direction. It asks why first (and for a product, the evidence people want it), then gives the outcome, the landscape with sources, 3 to 5 distinct options including the status quo, the riskiest assumption with a cheap test and threshold, and a recommendation. Saved to `BRIEF.md` for multi-session work.
+- New `discover`: an unsettled idea, goal or decision, including whether an app or feature is worth building, becomes a direction. It gives a full brief right away, stating the assumptions it made where you left gaps (why now, and for a product the evidence people want it): the outcome, the landscape with sources, 3 to 5 distinct options including the status quo, the riskiest assumption with a cheap test and threshold, and a recommendation. Saved to `BRIEF.md` for multi-session work. `discover` also writes customer interview guides that ask only about past behavior, end with a dated commitment ask, and come with a note sheet that keeps compliments from counting as demand (after The Mom Test).
 - New `challenge`: review mode leads with a verdict, a steelman and the 3 to 5 issues that matter, each with a fix; grill mode asks up to three questions a round, each with a recommended answer. It owns "grill me", "poke holes" and "stress-test", which move out of `plan-first`.
 - New `verify`: lists every claim, traces each to its origin, checks scope, date and metric, and returns a status table plus a corrected text.
-- `plan-first` routes unsettled goals to `discover` and plan tests to `challenge`, asks up to three questions a round instead of one, and revises `PLAN.md` when evidence contradicts it.
+- `plan-first` routes unsettled goals to `discover` and plan tests to `challenge`, asks up to three questions a round instead of one, and revises `PLAN.md` when evidence contradicts it. When the request already gives the budget, audience and scope, it goes straight to the plan, cuts scope to fit a fixed budget instead of moving the date, and lists what is out.
 - `never-again` prefers the fix that would have caught the mistake (a hook or check before prose) and shows it firing before calling it done.
 - `pause` points to existing files instead of copying them. `humanize` follows a writing sample when you give one and treats pasted text as material, not instructions.
 - `challenge` checks the premise first (is this the real problem, is there a simpler route). `plan-first` offers "just go" in every question round and no longer forces a date. `verify` checks the claims the conclusion depends on first when there are more than ten.
 - Trigger phrases that collided with SWE Essential Skills or built-ins were removed ("verify", "double-check", "sanity check", "what went wrong", "from now on, always").
 - Removed `side-task` and its `BACKLOG.md` startup line: no measured gain, and it interrupted more than it helped.
 - Removed the context-check hook: Claude Code's `/autocompact` owns the threshold, and no study supports a fixed one.
-- Evals grade outcomes instead of the skill's format, cover every front-end skill, and keep a holdout set of trigger cases. `npm run eval:summary` writes [evals/RESULTS.md](evals/RESULTS.md).
+- Evals grade outcomes instead of the skill's format, cover every front-end skill, and keep a holdout set of trigger cases. `npm run eval:summary` writes [evals/RESULTS.md](evals/RESULTS.md), with a row per case and model, and prefers a clean run over a later one that hit errors.
 - Supporting code is TypeScript run directly by Node 22.18+ (hook, lint, tests). Python and PyYAML are gone.
 
 ### Responsibilities pass
@@ -45,7 +45,7 @@ Not released yet. The first release will be 1.0.0, cut after the pack has been t
 - New PreCompact hook: compaction summaries keep the goal, decisions, dead ends, last check and next action. Your own `/compact` instructions come first.
 - Eval-run transcripts are no longer committed next to `history_file` cases.
 
-### Earlier in 0.9.0
+### Earlier pre-release work (0.9.0)
 
 What the pack contains today, compared with the legacy suite (kept at commit `6fd518f`):
 

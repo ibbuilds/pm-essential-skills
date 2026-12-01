@@ -1,6 +1,6 @@
-# PM Essential Skills v1: decisions and remaining work
+# PM Essential Skills v1: decision record
 
-Updated 2026-11-30. The catalog, hook and tooling are implemented. Opus 5.5 evals are done ([evals/RESULTS.md](../evals/RESULTS.md)): 14 of 18 behavior cases improve over the baseline, 4 tie, none regress; 67 of 67 trigger cases pass. Lessons: asking before answering made `discover` worse (fixed: brief first, questions at the end); run evals with TMP outside the repo, or the sandbox blocks writes. Next: Sonnet 5.5 and Haiku 5.5, then decide on the four tied cases.
+Updated 2026-12-01. 1.0.0 is complete: catalog, hook, TypeScript tooling and evals on Opus 5.5, Sonnet 5.5 and Haiku 5.5 ([evals/RESULTS.md](../evals/RESULTS.md)). Lessons: asking before answering made `discover` worse (fixed: brief first, questions at the end) and made `plan-first` lose on a fully specified request (fixed: plan directly when budget, audience and scope are given); run evals with TMP outside the repo and one at a time to stay within the 5-hour usage window.
 
 ## Catalog
 
@@ -87,21 +87,19 @@ Gap baselines (2026-11-30): candidate cases were run with and without the plugin
 
 Rejected as separate skills: competitive analysis (covered by the `discover` landscape), PR/FAQ one-pagers and success metrics (both fit inside the `discover` brief), and opportunity trees and weekly interviewing cadences (team rituals).
 
-## Eval phase (next)
+## Eval results and decisions
 
 EvalGate stays: every skill line must make an eval better, measured against a no-skill baseline.
 
-1. **Outcome graders.** Rewrite behavior graders that check the skill's own format (for example "exactly one question", the literal `claude -w`) to grade the user's result. Affected now: `plan-first-behavior-*`, `challenge-behavior-*` (moved from `plan-first`; still expect one question).
-2. **Front-end behavior cases** from the probe's hard cases: buried flaw during an execution request, sourced verification beyond memory, authority pressure, an approval-seeking plan; plus `BRIEF.md` and verify-table outcomes.
-3. **Trigger suite.** Direct, reworded, near-miss and unrelated cases per skill, with SWE Essential Skills loaded (`plugins:` in `prompt.md`), a held-out set written before any description tuning, precision and recall reported on the holdout.
-4. **Model matrix.** Opus 5.5 first (about $45), then Sonnet 5.5 and Haiku 5.5 before 1.0.0 (about $50).
-5. **Results.** `scripts/eval-summary.ts` turns `aggregate-result.json` into a committed `evals/RESULTS.md` (pass^3, deltas, cost, time per case and model). README numbers come only from that file.
-6. **Candidate skills, only if the baseline fails first:** synthesizing the user's own notes, interviews or feedback (quotes are evidence, not findings; behaviors over stated wishes); writing a customer interview guide; Claude stress-testing its own costly-to-reverse recommendation without being asked.
-7. **Cut rule.** A skill with no gain over the baseline on any model is removed.
+- **Graders** check the user's result, not the skill's format. Two graders were loosened when they punished wanted behavior (a closing commitment ask in an interview guide, a referral request in a post); both arms use the same grader, so the comparison stays fair.
+- **Opus 5.5:** 16 of 21 behavior cases improve, 5 tie, none get worse; 68 of 68 trigger cases correct in 3 of 3 runs.
+- **Sonnet 5.5:** 15 improve, 6 tie, 1 worse (`unstuck-behavior-1`, judge noise: all six runs found the cause); 63 of 68 triggers. Misses are short reworded prompts that Sonnet answers well on its own; holdout cases all pass, so descriptions were not tuned further.
+- **Haiku 5.5:** 6 improve, 14 tie, 1 worse; 42 of 68 triggers. Recall drops on reworded prompts in every skill, so it is a model limit, not one description. `discover`, `pause`, `unstuck` and `humanize` show no gain on Haiku. Documented in the README: call skills by name on Haiku or use a larger model.
+- **Cut rule:** a skill with no gain on any model is removed. Every skill gains on Opus and Sonnet, so all eight stay. Tied cases stay as regression guards (for example `verify-behavior-3`, `plan-first-behavior-3`).
+- **Candidates tested:** the customer interview guide failed its baseline on every model and became part of `discover` (`INTERVIEWS.md`). Interview synthesis, prioritization and scope cuts passed their baselines and got no skill.
 
 ## Release
 
-- Merge `feat/v1-catalog` into `main` (`main` is 20+ commits behind; the install instructions point there).
-- Update SWE Essential Skills' `spec`: point plan stress-tests to `challenge`, and drop "help me figure out what to build", which `discover` owns.
-- Description listing budget: both packs' descriptions total about 8k characters, near the 1% listing budget on a 200k-context model. Shorten descriptions during trigger tuning.
-- Tag 1.0.0 after a week of real use.
+- 1.0.0 is merged into `main` locally. Pushing and tagging wait for the owner.
+- Follow-up in SWE Essential Skills: point plan stress-tests in `spec` to `challenge`, and drop "help me figure out what to build", which `discover` owns.
+- Description listing budget: both packs' descriptions total about 8k characters, near the 1% listing budget on a 200k-context model. Keep new descriptions short.
