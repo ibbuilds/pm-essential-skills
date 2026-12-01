@@ -93,7 +93,7 @@ EvalGate stays: every skill line must make an eval better, measured against a no
 
 - **Graders** check the user's result, not the skill's format. Two graders were loosened when they punished wanted behavior (a closing commitment ask in an interview guide, a referral request in a post); both arms use the same grader, so the comparison stays fair.
 - **Opus 5.5:** 16 of 21 behavior cases improve, 5 tie, none get worse; 68 of 68 trigger cases correct in 3 of 3 runs.
-- **Sonnet 5.5:** 15 improve, 6 tie, 1 worse (`unstuck-behavior-1`, judge noise: all six runs found the cause); 63 of 68 triggers. Misses are short reworded prompts that Sonnet answers well on its own; holdout cases all pass, so descriptions were not tuned further.
+- **Sonnet 5.5:** 15 improve, 5 tie, 1 worse (`unstuck-behavior-1`, judge noise: all six runs found the cause); 63 of 68 triggers. Misses are short reworded prompts that Sonnet answers well on its own; holdout cases all pass, so descriptions were not tuned further.
 - **Haiku 5.5:** 6 improve, 14 tie, 1 worse; 42 of 68 triggers. Recall drops on reworded prompts in every skill, so it is a model limit, not one description. `discover`, `pause`, `unstuck` and `humanize` show no gain on Haiku. Documented in the README: call skills by name on Haiku or use a larger model.
 - **Cut rule:** a skill with no gain on any model is removed. Every skill gains on Opus and Sonnet, so all eight stay. Tied cases stay as regression guards (for example `verify-behavior-3`, `plan-first-behavior-3`).
 - **Candidates tested:** the customer interview guide failed its baseline on every model and became part of `discover` (`INTERVIEWS.md`). Interview synthesis, prioritization and scope cuts passed their baselines and got no skill.
