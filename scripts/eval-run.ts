@@ -47,6 +47,26 @@ export function fingerprints(plugin: string, caseName: string, evalDir = "evals"
   };
 }
 
+/**
+ * Directories named "evals" outside the eval dir that hold case folders. `claude plugin eval` runs every
+ * matching case it finds under the plugin, so a stray copy (say, a plugin variant under tmp/) multiplies the run.
+ */
+export function strayEvalDirs(plugin: string, evalDir: string): string[] {
+  const found: string[] = [];
+  const own = resolve(plugin, evalDir);
+  const walk = (dir: string, depth: number) => {
+    for (const e of readdirSync(dir, { withFileTypes: true })) {
+      if (!e.isDirectory() || e.name === "node_modules" || e.name.startsWith(".")) continue;
+      const p = join(dir, e.name);
+      if (e.name === "evals" && resolve(p) !== own && readdirSync(p, { withFileTypes: true }).some((c) => c.isDirectory() && existsSync(join(p, c.name, "prompt.md")))) {
+        found.push(relative(plugin, p));
+      } else if (depth < 5 && resolve(p) !== own) walk(p, depth + 1);
+    }
+  };
+  walk(plugin, 0);
+  return found;
+}
+
 function sh(cmd: string, args: string[], cwd: string): string {
   const r = spawnSync(cmd, args, { cwd, encoding: "utf8", shell: process.platform === "win32" });
   return (r.stdout ?? "").trim();
@@ -88,10 +108,17 @@ function main(): number {
     "--eval-dir", evalDir, "--scaffold", "--keep-temp", "--no-publish", "--max-cost-usd", maxCost, "--output-dir", rawDir, "--report", join(rawDir, "report.html")];
   const concurrency = arg(args, "--concurrency");
   if (concurrency) evalArgs.push("--concurrency", concurrency);
+  // Background runs cannot answer the trust prompt; pass this only for copies of this repo you built yourself.
+  if (args.includes("--trust-plugin")) evalArgs.push("--trust-plugin");
   if (allowTools) evalArgs.push("--allow-tools", ...allowTools.split(","));
   const env: NodeJS.ProcessEnv = { ...process.env, TMP: sandboxRoot, TEMP: sandboxRoot };
   if (process.platform === "win32") env.Path = `C:\\Program Files\\Git\\bin;${env.Path ?? env.PATH ?? ""}`;
 
+  const stray = harvest ? [] : strayEvalDirs(plugin, evalDir);
+  if (stray.length) {
+    console.error(`eval cases outside ${evalDir} would also run; move them out of the plugin first: ${stray.join(", ")}`);
+    return 65;
+  }
   const pluginJson = JSON.parse(readFileSync(join(plugin, ".claude-plugin", "plugin.json"), "utf8"));
   const manifest = {
     runId,
