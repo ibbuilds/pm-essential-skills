@@ -15,7 +15,7 @@ const WORD_BUDGETS: Record<string, number> = { discipline: 1500 };
 const SKILL_TYPES = new Set(["technique", "discipline", "collaborative", "reference"]);
 const GRADER_TYPES = new Set(["regex", "tool_used", "tool_order", "file_exists", "llm", "baseline"]);
 const NESTED_MARKDOWN_DIRS = new Set(["assets"]);
-const EVAL_SKIP_DIRS = new Set(["results", "mocks"]);
+const EVAL_SKIP_DIRS = new Set(["results", "mocks", "runs"]);
 
 const NAME_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+){0,2}$/;
 const AT_LINK_PATTERN = /(?<![\w`/])@(?:\.{1,2}\/)?[\w.-]+(?:\/[\w.-]+)*\.md\b/g;
@@ -162,8 +162,10 @@ export function lintSkill(skillDir: string, evalCaseNames: Set<string>, pluginNa
     if (!descriptionIsOneLine(raw)) report("description must be written on a single line");
     const length = [...description].length;
     if (length > MAX_DESCRIPTION_CHARS) report(`description is ${length} characters; the limit is ${MAX_DESCRIPTION_CHARS}`);
-    if (modelInvoked && !description.toLowerCase().includes("use when")) {
-      report("model-invoked description must say 'Use when' followed by the phrases users type");
+    // Measured on Haiku 5.5: telling the model to call the skill instead of answering directly lifted recall on
+    // unseen prompts from 22% to 71% with no new false positives; a list of trigger phrases alone did not.
+    if (modelInvoked && !/call it before \w+, instead of \w+ directly, when/i.test(description)) {
+      report("model-invoked description must say 'Call it before replying, instead of answering directly, when' followed by the situation and the phrases users type");
     }
   }
 

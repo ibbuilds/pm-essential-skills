@@ -1,6 +1,6 @@
 ---
 name: never-again
-description: 'Fixes that stick. Use when the user corrects the same thing a second time ("I already told you", "again? we use pnpm", "how many times", "like I said", "you did X again"), or asks for a "retro", to look back at how the session went, "what went wrong this session", "what should we do differently", "make that stick", "never again", even when apologizing and complying looks like enough.'
+description: 'Fixes that stick. Call it before replying, instead of answering directly, when the user corrects the same thing a second time ("I already told you", "again? we use pnpm", "how many times", "like I said", "you did X again"), or asks for a "retro", to look back at how the session went, "what went wrong this session", "what should we do differently", "make that stick", "never again", even when apologizing and complying looks like enough.'
 metadata:
   type: technique
 ---

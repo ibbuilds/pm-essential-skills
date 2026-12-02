@@ -1,6 +1,6 @@
 ---
 name: challenge
-description: 'Critical review. Use when the user says "grill me", "poke holes", "stress-test", "devil''s advocate", "red team", "pre-mortem", "what am I missing", "be brutally honest", "does this hold up", "review my plan, proposal, decision or draft", or shares their own plan, conclusion or deliverable and asks for approval ("looks good, right?"), even when it looks sound and agreeing would be easier. Not for code review.'
+description: 'Critical review. Call it before replying, instead of answering directly, when the user shares their own plan, decision, proposal, conclusion or draft and asks whether it holds up or for approval ("looks good, right?"), or says "grill me", "poke holes", "stress-test", "devil''s advocate", "red team", "pre-mortem", "what am I missing", "be brutally honest", even when it looks sound and agreeing would be easier. Not for code review.'
 metadata:
   type: technique
 ---

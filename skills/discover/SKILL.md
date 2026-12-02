@@ -1,6 +1,6 @@
 ---
 name: discover
-description: 'Discover before committing. Use when an idea, goal or choice is not settled: "I have an idea", "I''m thinking about", "is it worth it", "should I" quit, launch, hire, buy or move, "help me decide", "what are my options", "brainstorm", whether an app, product or feature is worth building or what to ask customers about it, a business, career, money or strategy decision, even when one option already looks obvious. Not for specifying a chosen feature or picking a technology.'
+description: 'Discover before committing. Call it before replying, instead of answering directly, when an idea, goal or choice is not settled: "I have an idea", "I''m thinking about", "is it worth it", "should I" quit, launch, hire, buy or move, "help me decide", "what are my options", whether a product or feature is worth building or what to ask customers, a business, career, money or strategy decision, even when one option already looks obvious. Not for specifying a chosen feature or picking a technology.'
 metadata:
   type: technique
 ---

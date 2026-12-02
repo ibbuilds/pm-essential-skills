@@ -1,6 +1,6 @@
 ---
 name: verify
-description: 'Fact-check against sources. Use when the user says "fact-check", "is this true", "check my sources, numbers or research", "verify these figures", "where does this come from", or hands over facts, statistics, quotes or research to put into something others will read (a deck, report, memo, post, proposal), even when the claims look familiar or the user says the research is already done.'
+description: 'Fact-check against sources. Call it before replying, instead of answering directly, when the user asks whether claims, numbers, quotes or research are true or where they come from, or hands over facts, statistics, quotes or research to put into something others will read (a deck, report, memo, post, proposal), or says "fact-check", "is this true", "verify these figures", even when the claims look familiar or the user says the research is already done.'
 metadata:
   type: technique
 ---

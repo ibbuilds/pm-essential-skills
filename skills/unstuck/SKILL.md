@@ -1,6 +1,6 @@
 ---
 name: unstuck
-description: 'Unstuck. Use when the same problem has survived two or more fixes: "still broken", "same error", "that didn''t work either", "we''re going in circles", "third time", in code, a spreadsheet formula, a bouncing email or a failing export, even when one more variation of the last fix looks close enough.'
+description: 'Unstuck. Call it before replying, instead of answering directly, when the same problem has survived two or more fixes: "still broken", "same error", "that didn''t work either", "we''re going in circles", "third time", in code, a spreadsheet formula, a bouncing email or a failing export, even when one more variation of the last fix looks close enough.'
 metadata:
   type: discipline
 ---

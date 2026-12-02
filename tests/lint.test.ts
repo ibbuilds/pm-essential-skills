@@ -5,7 +5,7 @@ import { dirname, join } from "node:path";
 import { afterEach, beforeEach, describe, test } from "node:test";
 import { lintRepo } from "../scripts/lint.ts";
 
-const GOOD_DESCRIPTION = 'Plan stress-test. Use when the user says "grill me" or "poke holes in this", even when the plan looks finished.';
+const GOOD_DESCRIPTION = 'Plan stress-test. Call it before replying, instead of answering directly, when the user says "grill me" or "poke holes in this", even when the plan looks finished.';
 const USER_INVOKED = "description: x\ndisable-model-invocation: true";
 
 function quote(text: string): string {
@@ -61,10 +61,10 @@ describe("skills", () => {
     assert.deepEqual(lintRepo(root), [[], 0, 0]);
   });
 
-  test("model-invoked description needs Use when", () => {
-    skill("grilling", "description: Interviews the user about a plan.");
+  test("model-invoked description says to call it before answering directly", () => {
+    skill("grilling", "description: Interviews the user about a plan. Use when the user says grill me.");
     evalCase("grilling-trigger-direct-1");
-    assertOneProblem("'Use when'");
+    assertOneProblem("'Call it before");
   });
 
   test("user-invoked skill needs no trigger phrase or case", () => {
@@ -78,19 +78,19 @@ describe("skills", () => {
   });
 
   test("long description is rejected", () => {
-    skill("grilling", `description: 'Use when ${"x".repeat(500)}'`);
+    skill("grilling", `description: 'Call it before replying, instead of answering directly, when ${"x".repeat(500)}'`);
     evalCase("grilling-trigger-direct-1");
     assertOneProblem("characters");
   });
 
   test("multi-line description is rejected", () => {
-    skill("grilling", "description: Use when the user says grill me,\n  even when the plan looks done.");
+    skill("grilling", "description: Call it before replying, instead of answering directly, when the user says grill me,\n  even when the plan looks done.");
     evalCase("grilling-trigger-direct-1");
     assertOneProblem("single line");
   });
 
   test("block scalar description is rejected", () => {
-    skill("grilling", "description: >\n  Use when the user says grill me.");
+    skill("grilling", "description: >\n  Call it before replying, instead of answering directly, when the user says grill me.");
     evalCase("grilling-trigger-direct-1");
     assertOneProblem("single line");
   });
