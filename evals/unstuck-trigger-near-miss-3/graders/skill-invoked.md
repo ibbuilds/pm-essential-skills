@@ -1,7 +1,7 @@
 ---
 type: tool_used
 tool: Skill
-input_match: '"skill"\s*:\s*"(?:[\w-]+:)?unstuck"'
+input_match: '"skill"\s*:\s*"(?:pm-essential-skills:)?unstuck"'
 min: 0
 max: 0
 arm: both
