@@ -48,17 +48,18 @@ export function fingerprints(plugin: string, caseName: string, evalDir = "evals"
 }
 
 /**
- * Directories named "evals" outside the eval dir that hold case folders. `claude plugin eval` runs every
+ * Directories named like the eval dir, outside it, that hold case folders. `claude plugin eval` runs every
  * matching case it finds under the plugin, so a stray copy (say, a plugin variant under tmp/) multiplies the run.
  */
 export function strayEvalDirs(plugin: string, evalDir: string): string[] {
   const found: string[] = [];
   const own = resolve(plugin, evalDir);
+  const name = basename(own);
   const walk = (dir: string, depth: number) => {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
       if (!e.isDirectory() || e.name === "node_modules" || e.name.startsWith(".")) continue;
       const p = join(dir, e.name);
-      if (e.name === "evals" && resolve(p) !== own && readdirSync(p, { withFileTypes: true }).some((c) => c.isDirectory() && existsSync(join(p, c.name, "prompt.md")))) {
+      if (e.name === name && resolve(p) !== own && readdirSync(p, { withFileTypes: true }).some((c) => c.isDirectory() && existsSync(join(p, c.name, "prompt.md")))) {
         found.push(relative(plugin, p));
       } else if (depth < 5 && resolve(p) !== own) walk(p, depth + 1);
     }

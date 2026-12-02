@@ -17,6 +17,9 @@ test("finds eval cases outside the eval dir, which claude plugin eval would also
     assert.deepEqual(strayEvalDirs(root, "evals"), []);
     caseDir("tmp", "variants", "v1", "evals", "a-trigger-direct-1");
     assert.deepEqual(strayEvalDirs(root, "evals"), [join("tmp", "variants", "v1", "evals")]);
+    // Another eval dir only collides with folders of its own name, not with evals/.
+    caseDir("judge-evals", "j-1");
+    assert.deepEqual(strayEvalDirs(root, "judge-evals"), []);
   } finally {
     rmSync(root, { recursive: true, force: true });
   }

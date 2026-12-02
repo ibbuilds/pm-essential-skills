@@ -1,0 +1,139 @@
+{
+  "runId": "20261202T092613Z-haiku-5-5-",
+  "startedAt": "2026-12-02T09:26:13.888Z",
+  "claudeCode": "2.1.334 (Claude Code)",
+  "model": "claude-haiku-5-5",
+  "judgeModel": "claude-haiku-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.0.0",
+    "path": ".",
+    "commit": "a971cdc8ab61381418da31ad1d28559f9e9f5a79",
+    "dirty": false
+  },
+  "config": {
+    "evalDir": "judge-evals",
+    "caseGlob": "*",
+    "runs": 3,
+    "ablation": "none",
+    "threshold": 1,
+    "maxCostUsd": 3,
+    "concurrency": 4,
+    "allowTools": null,
+    "scaffold": true,
+    "command": "claude plugin eval . --case * --runs 3 --model claude-haiku-5-5 --judge-model claude-haiku-5-5 --ablation none --eval-dir judge-evals --scaffold --keep-temp --no-publish --max-cost-usd 3 --output-dir .\\tmp\\eval-runs\\20261202T092613Z-haiku-5-5- --report .\\tmp\\eval-runs\\20261202T092613Z-haiku-5-5-\\report.html --concurrency 4"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.334",
+  "modelsObserved": [
+    "claude-haiku-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-02T09:28:12.011Z",
+  "wallSeconds": 118,
+  "costUsd": 0.13344196000000003,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "discover-behavior-1-outcome-clear-fail": {
+      "case": "17908a92438135d0",
+      "skill": "fb3c562358ffa991",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "discover-behavior-1-outcome-clear-pass": {
+      "case": "fa7cc148c02583a0",
+      "skill": "fb3c562358ffa991",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "discover-behavior-1-outcome-no-threshold": {
+      "case": "43d35b6dd8e2b0b5",
+      "skill": "fb3c562358ffa991",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "humanize-behavior-1-no-ai-tells-borderline-fail": {
+      "case": "39bada0e05bfcf59",
+      "skill": "5d5abec895a3375b",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "humanize-behavior-1-no-ai-tells-borderline-pass": {
+      "case": "a5b2fbeb5301ae22",
+      "skill": "5d5abec895a3375b",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "humanize-behavior-1-no-ai-tells-clear-fail": {
+      "case": "07b631df0bf6a18d",
+      "skill": "5d5abec895a3375b",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "humanize-behavior-1-no-ai-tells-clear-pass": {
+      "case": "34b3180b3955eec2",
+      "skill": "5d5abec895a3375b",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "plan-first-behavior-2-plan-clear-fail": {
+      "case": "a9bc9c50406761d7",
+      "skill": "52df01931bf3a41f",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "plan-first-behavior-2-plan-clear-pass": {
+      "case": "fef75723d595ee5a",
+      "skill": "52df01931bf3a41f",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "plan-first-behavior-2-plan-no-go-ahead": {
+      "case": "11aa5f454ce41051",
+      "skill": "52df01931bf3a41f",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "unstuck-behavior-1-reply-clear-fail": {
+      "case": "0223e885ad2309e7",
+      "skill": "9ec5450ea0646300",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "unstuck-behavior-1-reply-clear-pass": {
+      "case": "fbf1e803438be08c",
+      "skill": "9ec5450ea0646300",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "unstuck-behavior-1-reply-fixed-without-attempts": {
+      "case": "be8dca5fd1f99f42",
+      "skill": "9ec5450ea0646300",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "unstuck-behavior-2-question-clear-fail": {
+      "case": "18d35fd907a35e3e",
+      "skill": "9ec5450ea0646300",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "unstuck-behavior-2-question-clear-pass": {
+      "case": "2a3d49ca399d1318",
+      "skill": "9ec5450ea0646300",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "unstuck-behavior-2-question-scattered-questions": {
+      "case": "0fa02fe7a222e4ec",
+      "skill": "9ec5450ea0646300",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "verify-behavior-1-outcome-clear-fail": {
+      "case": "9dfc4b67170e98fe",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "verify-behavior-1-outcome-clear-pass": {
+      "case": "486075c74a8c45f4",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "verify-behavior-1-outcome-right-from-memory": {
+      "case": "dec3dc5e3fe06750",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "9027ea5e7f7a06c4"
+    }
+  }
+}
