@@ -1,100 +1,199 @@
-// Summarize `claude plugin eval` runs into a Markdown table.
-// Usage: node scripts/eval-summary.ts <dir-or-aggregate-result.json>... [--out evals/RESULTS.md]
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+// Summarize recorded eval runs (evals/runs/<run-id>/{manifest.json,runs.jsonl}) into evals/RESULTS.md.
+// Usage: node scripts/eval-summary.ts [evals/runs] [--out evals/RESULTS.md]
+//
+// A run counts only when its case, skill and skill-listing fingerprints match the current files,
+// so results always describe the plugin as it is now. Runs against other plugin copies are ignored.
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fingerprints } from "./eval-run.ts";
+import { newcombe, wilson, type Tokens } from "./eval-stats.ts";
 
-type Run = { passed: boolean; costUsd: number; judgeCostUsd?: number; durationSeconds: number; error: string | null };
-type Case = { name: string; arms: { with?: Run[]; without?: Run[] } };
-type Aggregate = { startedAt: string; suite: { modelOverride?: string; ablation: string }; cases: Case[] };
-
-export type Row = {
+export type RunRecord = {
   case: string;
-  model: string;
-  withPass: string;
-  withoutPass: string;
-  delta: number | null;
-  costUsd: number;
-  secondsPerRun: number;
-  errors: number;
+  arm: string;
+  passed: boolean;
+  error: string | null;
+  graders: { name: string; passed: boolean; scored: boolean; votes: string | null }[];
+  skills: string[] | null;
+  tokens: Tokens | null;
+  durationMs: number;
+  agentCostUsd: number;
+  judgeCostUsd: number;
 };
+export type Manifest = {
+  runId: string;
+  claudeCode: string;
+  model: string;
+  judgeModel: string;
+  plugin: { version: string; path: string; commit: string; dirty: boolean };
+  fingerprints: Record<string, { case: string; skill: string; listing: string }>;
+};
+export type Loaded = { manifest: Manifest; runs: RunRecord[] };
 
-function rate(runs: Run[] | undefined): { text: string; value: number | null } {
-  if (!runs || runs.length === 0) return { text: "–", value: null };
-  const ok = runs.filter((r) => r.passed && !r.error).length;
-  return { text: `${ok}/${runs.length}`, value: ok / runs.length };
+export type Kind = "positive" | "near-miss" | "behavior";
+export function kind(caseName: string): Kind {
+  if (caseName.includes("-behavior-")) return "behavior";
+  return caseName.includes("-near-miss-") ? "near-miss" : "positive";
+}
+export const skillOf = (caseName: string) => caseName.replace(/-(trigger|behavior)-.*$/, "");
+
+/**
+ * Whether a run passed, or null when it measured nothing.
+ * A trigger run cut off by the turn limit already shows whether the skill fired, so its grader verdict stands;
+ * any other error in a trigger run is an infrastructure failure and is left out. A behavior run that errored
+ * delivered no complete answer, so it fails.
+ */
+export function outcome(r: RunRecord): boolean | null {
+  if (!r.error) return r.passed;
+  if (kind(r.case) === "behavior") return false;
+  if (!/maximum number of turns/.test(r.error)) return null;
+  const scored = r.graders.filter((g) => g.scored);
+  return scored.length > 0 && scored.every((g) => g.passed);
 }
 
-export function rows(aggregate: Aggregate): Row[] {
-  const model = aggregate.suite.modelOverride ?? "default";
-  return aggregate.cases.map((c) => {
-    const w = rate(c.arms.with);
-    const wo = rate(c.arms.without);
-    const all = [...(c.arms.with ?? []), ...(c.arms.without ?? [])];
-    const cost = all.reduce((sum, r) => sum + r.costUsd + (r.judgeCostUsd ?? 0), 0);
-    const seconds = all.length ? all.reduce((sum, r) => sum + r.durationSeconds, 0) / all.length : 0;
-    return {
-      case: c.name,
-      model,
-      withPass: w.text,
-      withoutPass: wo.text,
-      delta: w.value !== null && wo.value !== null ? w.value - wo.value : null,
-      costUsd: cost,
-      secondsPerRun: seconds,
-      errors: all.filter((r) => r.error).length,
-    };
-  });
+type Tally = { k: number; n: number };
+const add = (t: Tally, ok: boolean) => {
+  t.n++;
+  if (ok) t.k++;
+};
+const pct = (x: number) => `${Math.round(x * 100)}%`;
+export function rateCell(t: Tally): string {
+  if (t.n === 0) return "–";
+  const [lo, hi] = wilson(t.k, t.n);
+  return `${t.k}/${t.n} (${pct(lo)}–${pct(hi)})`;
+}
+export function deltaCell(w: Tally, wo: Tally): string {
+  if (w.n === 0 || wo.n === 0) return "–";
+  const d = w.k / w.n - wo.k / wo.n;
+  const [lo, hi] = newcombe(w.k, w.n, wo.k, wo.n);
+  const sign = (x: number) => `${x > 0 ? "+" : ""}${Math.round(x * 100)}`;
+  const mark = lo > 0 ? " ▲" : hi < 0 ? " ▼" : "";
+  return `${sign(d)} pp [${sign(lo)}, ${sign(hi)}]${mark}`;
 }
 
-export function markdown(all: Row[]): string {
-  const sorted = [...all].sort((a, b) => a.case.localeCompare(b.case) || a.model.localeCompare(b.model));
+type Cell = { with: Tally; without: Tally; fired: Tally; tokens: number[]; ms: number[]; cost: number };
+const emptyCell = (): Cell => ({ with: { k: 0, n: 0 }, without: { k: 0, n: 0 }, fired: { k: 0, n: 0 }, tokens: [], ms: [], cost: 0 });
+const median = (xs: number[]) => {
+  if (xs.length === 0) return 0;
+  const s = [...xs].sort((a, b) => a - b);
+  const m = Math.floor(s.length / 2);
+  return s.length % 2 ? s[m]! : (s[m - 1]! + s[m]!) / 2;
+};
+const totalTokens = (t: Tokens) => t.input + t.cacheCreate + t.cacheRead + t.output;
+
+/** Pool every current run by case and model. */
+export function pool(loaded: Loaded[], current: (caseName: string) => { case: string; skill: string; listing: string } | null) {
+  const cells = new Map<string, Cell>();
+  const meta = { versions: new Set<string>(), commits: new Set<string>(), judges: new Set<string>(), stale: 0, excluded: 0, runs: 0 };
+  for (const { manifest, runs } of loaded) {
+    if (manifest.plugin.path !== ".") continue;
+    for (const r of runs) {
+      const fp = current(r.case);
+      const rec = manifest.fingerprints[r.case];
+      if (!fp || !rec || fp.case !== rec.case || fp.skill !== rec.skill || fp.listing !== rec.listing) {
+        meta.stale++;
+        continue;
+      }
+      const ok = outcome(r);
+      if (ok === null) {
+        meta.excluded++;
+        continue;
+      }
+      meta.runs++;
+      meta.versions.add(manifest.claudeCode.replace(/ \(Claude Code\)$/, ""));
+      meta.commits.add(manifest.plugin.commit.slice(0, 7) + (manifest.plugin.dirty ? "+dirty" : ""));
+      meta.judges.add(manifest.judgeModel);
+      const key = `${r.case}\u0000${manifest.model}`;
+      const cell = cells.get(key) ?? emptyCell();
+      cells.set(key, cell);
+      if (r.arm === "without") add(cell.without, ok);
+      else {
+        add(cell.with, ok);
+        if (kind(r.case) === "behavior") add(cell.fired, (r.skills ?? []).some((s) => s.replace(/^pm-essential-skills:/, "") === skillOf(r.case)));
+      }
+      if (r.tokens) cell.tokens.push(totalTokens(r.tokens));
+      cell.ms.push(r.durationMs);
+      cell.cost += r.agentCostUsd + r.judgeCostUsd;
+    }
+  }
+  return { cells, meta };
+}
+
+export function markdown(pooled: ReturnType<typeof pool>): string {
+  const { cells, meta } = pooled;
+  const models = [...new Set([...cells.keys()].map((k) => k.split("\u0000")[1]!))].sort();
+  const skills = [...new Set([...cells.keys()].map((k) => skillOf(k.split("\u0000")[0]!)))].sort();
+  const sum = (filter: (c: string, m: string) => boolean) => {
+    const out = emptyCell();
+    for (const [key, cell] of cells) {
+      const [c, m] = key.split("\u0000") as [string, string];
+      if (!filter(c, m)) continue;
+      for (const f of ["with", "without", "fired"] as const) {
+        out[f].k += cell[f].k;
+        out[f].n += cell[f].n;
+      }
+      out.tokens.push(...cell.tokens);
+      out.ms.push(...cell.ms);
+      out.cost += cell.cost;
+    }
+    return out;
+  };
   const lines = [
     "# Eval results",
     "",
-    "Generated by `npm run eval:summary` from `claude plugin eval` runs: 3 runs per arm, Sonnet as judge. Behavior cases compare the plugin with a no-plugin baseline; trigger cases run with the plugin only, and a near-miss passes when the skill stays silent. A run passes only when every grader passes.",
+    "Generated by `npm run eval:summary` from the run records in [runs/](runs). Only runs whose case, skill and skill-listing fingerprints match the current files are counted. Intervals are 95% Wilson intervals; deltas use Newcombe's interval, and ▲/▼ marks a delta whose interval excludes zero. A run passes only when every scored grader passes.",
     "",
-    "| Case | Model | With skill | Without | Delta | Cost | Time per run |",
-    "| --- | --- | --- | --- | --- | --- | --- |",
-    ...sorted.map((r) => {
-      const delta = r.delta === null ? "–" : `${r.delta > 0 ? "+" : ""}${Math.round(r.delta * 100)} pp`;
-      return `| ${r.case} | ${r.model} | ${r.withPass} | ${r.withoutPass} | ${delta} | $${r.costUsd.toFixed(2)} | ${Math.round(r.secondsPerRun)} s |`;
-    }),
+    `Claude Code ${[...meta.versions].sort().join(", ")}; plugin commits ${[...meta.commits].sort().join(", ")}; judge ${[...meta.judges].sort().join(", ")}. ${meta.runs} current runs counted, ${meta.stale} stale runs ignored, ${meta.excluded} runs left out for infrastructure errors.`,
+    "",
+    "## By model",
+    "",
+    "| Model | Trigger recall | Near-miss silence | Behavior with skill | Without | Delta | Median tokens/run | Median s/run | Cost |",
+    "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",
   ];
-  const total = all.reduce((sum, r) => sum + r.costUsd, 0);
-  lines.push("", `Total cost: $${total.toFixed(2)}.`);
+  for (const m of models) {
+    const pos = sum((c, mm) => mm === m && kind(c) === "positive");
+    const neg = sum((c, mm) => mm === m && kind(c) === "near-miss");
+    const beh = sum((c, mm) => mm === m && kind(c) === "behavior");
+    const all = sum((_, mm) => mm === m);
+    lines.push(`| ${m} | ${rateCell(pos.with)} | ${rateCell(neg.with)} | ${rateCell(beh.with)} | ${rateCell(beh.without)} | ${deltaCell(beh.with, beh.without)} | ${Math.round(median(all.tokens))} | ${Math.round(median(all.ms) / 1000)} | $${all.cost.toFixed(2)} |`);
+  }
+  lines.push("", "## By skill", "", "| Skill | Model | Trigger recall | Near-miss silence | Fired in behavior runs | Behavior with | Without | Delta |", "| --- | --- | --- | --- | --- | --- | --- | --- |");
+  for (const s of skills)
+    for (const m of models) {
+      const pos = sum((c, mm) => mm === m && skillOf(c) === s && kind(c) === "positive");
+      const neg = sum((c, mm) => mm === m && skillOf(c) === s && kind(c) === "near-miss");
+      const beh = sum((c, mm) => mm === m && skillOf(c) === s && kind(c) === "behavior");
+      if (pos.with.n + neg.with.n + beh.with.n === 0) continue;
+      lines.push(`| ${s} | ${m} | ${rateCell(pos.with)} | ${rateCell(neg.with)} | ${rateCell(beh.fired)} | ${rateCell(beh.with)} | ${rateCell(beh.without)} | ${deltaCell(beh.with, beh.without)} |`);
+    }
+  lines.push("", "## By case", "", "| Case | Model | With skill | Without | Delta | Median tokens | Median s | Cost |", "| --- | --- | --- | --- | --- | --- | --- | --- |");
+  for (const key of [...cells.keys()].sort()) {
+    const [c, m] = key.split("\u0000") as [string, string];
+    const cell = cells.get(key)!;
+    lines.push(`| ${c} | ${m} | ${rateCell(cell.with)} | ${rateCell(cell.without)} | ${deltaCell(cell.with, cell.without)} | ${Math.round(median(cell.tokens))} | ${Math.round(median(cell.ms) / 1000)} | $${cell.cost.toFixed(2)} |`);
+  }
+  const total = sum(() => true);
+  lines.push("", `Total cost of counted runs: $${total.cost.toFixed(2)}.`);
   return lines.join("\n") + "\n";
 }
 
-/** A result with no errored runs beats one with errors; otherwise the later run wins. */
-export function better(a: { at: string; row: Row }, b: { at: string; row: Row }): boolean {
-  if ((a.row.errors === 0) !== (b.row.errors === 0)) return a.row.errors === 0;
-  return a.at > b.at;
-}
-
-function findAggregates(path: string): string[] {
-  if (!existsSync(path)) return [];
-  if (statSync(path).isFile()) return path.endsWith("aggregate-result.json") ? [path] : [];
-  return readdirSync(path).flatMap((entry) => findAggregates(join(path, entry)));
+export function load(dir: string): Loaded[] {
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((d) => existsSync(join(dir, d, "manifest.json")))
+    .map((d) => ({
+      manifest: JSON.parse(readFileSync(join(dir, d, "manifest.json"), "utf8")) as Manifest,
+      runs: readFileSync(join(dir, d, "runs.jsonl"), "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l) as RunRecord),
+    }));
 }
 
 if (import.meta.main) {
   const args = process.argv.slice(2);
   const outIndex = args.indexOf("--out");
   const out = outIndex >= 0 ? args[outIndex + 1] : undefined;
-  const inputs = outIndex >= 0 ? args.filter((_, i) => i !== outIndex && i !== outIndex + 1) : args;
-  // Latest clean result per case and model wins, so a re-run replaces an older or failed one.
-  const latest = new Map<string, { at: string; row: Row }>();
-  for (const file of inputs.flatMap(findAggregates)) {
-    const aggregate = JSON.parse(readFileSync(file, "utf8")) as Aggregate;
-    for (const row of rows(aggregate)) {
-      // Skip results for cases that were renamed or removed since they ran.
-      if (!existsSync(join("evals", row.case))) continue;
-      const key = `${row.case}\u0000${row.model}`;
-      const seen = latest.get(key);
-      const next = { at: aggregate.startedAt, row };
-      if (!seen || better(next, seen)) latest.set(key, next);
-    }
-  }
-  const text = markdown([...latest.values()].map((v) => v.row));
+  const dir = args.find((a, i) => !a.startsWith("--") && i !== outIndex + 1) ?? join("evals", "runs");
+  const current = (c: string) => (existsSync(join("evals", c)) ? fingerprints(".", c) : null);
+  const text = markdown(pool(load(dir), current));
   if (out) writeFileSync(out, text, "utf8");
   else process.stdout.write(text);
 }

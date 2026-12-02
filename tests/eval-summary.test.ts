@@ -1,39 +1,74 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { better, markdown, rows } from "../scripts/eval-summary.ts";
+import { deltaCell, kind, markdown, outcome, pool, rateCell, type Loaded, type RunRecord } from "../scripts/eval-summary.ts";
 
-const run = (passed: boolean, error: string | null = null) => ({ passed, costUsd: 0.1, judgeCostUsd: 0.05, durationSeconds: 20, error });
-
-test("pass rates, delta and cost per case", () => {
-  const [row] = rows({
-    startedAt: "2026-12-01T00:00:00Z",
-    suite: { modelOverride: "claude-opus-5-5", ablation: "with-without" },
-    cases: [{ name: "verify-behavior-1", arms: { with: [run(true), run(true), run(false)], without: [run(false), run(false), run(true)] } }],
-  });
-  assert.equal(row?.withPass, "2/3");
-  assert.equal(row?.withoutPass, "1/3");
-  assert.ok(Math.abs((row?.delta ?? 0) - 1 / 3) < 1e-9);
-  assert.ok(Math.abs((row?.costUsd ?? 0) - 0.9) < 1e-9);
-  assert.match(markdown(row ? [row] : []), /\| verify-behavior-1 \| claude-opus-5-5 \| 2\/3 \| 1\/3 \| \+33 pp \| \$0\.90 \| 20 s \|/);
+const fp = { case: "c1", skill: "s1", listing: "l1" };
+const run = (c: string, arm: string, passed: boolean, skills: string[] = [], error: string | null = null): RunRecord => ({
+  case: c,
+  arm,
+  passed,
+  error,
+  graders: [],
+  skills,
+  tokens: { input: 10, cacheCreate: 0, cacheRead: 90, output: 100, thinking: 0 },
+  durationMs: 4000,
+  agentCostUsd: 0.1,
+  judgeCostUsd: 0,
+});
+const loaded = (runs: RunRecord[], path = ".", fps: Record<string, typeof fp> = {}): Loaded => ({
+  manifest: {
+    runId: "r",
+    claudeCode: "2.1.334 (Claude Code)",
+    model: "claude-haiku-5-5",
+    judgeModel: "claude-sonnet-5-5",
+    plugin: { version: "1.0.0", path, commit: "abcdef0123", dirty: false },
+    fingerprints: Object.fromEntries(runs.map((r) => [r.case, fps[r.case] ?? fp])),
+  },
+  runs,
 });
 
-test("a run that errored never counts as a pass, and a missing arm has no delta", () => {
-  const [row] = rows({
-    startedAt: "2026-12-01T00:00:00Z",
-    suite: { ablation: "none" },
-    cases: [{ name: "x", arms: { with: [run(true, "timeout")] } }],
-  });
-  assert.equal(row?.withPass, "0/1");
-  assert.equal(row?.withoutPass, "–");
-  assert.equal(row?.delta, null);
-  assert.equal(row?.model, "default");
+test("case kinds", () => {
+  assert.equal(kind("verify-trigger-near-miss-2"), "near-miss");
+  assert.equal(kind("verify-trigger-reworded-2"), "positive");
+  assert.equal(kind("verify-behavior-1"), "behavior");
 });
 
-test("a clean result beats a later one that hit errors", () => {
-  const base = { case: "x", model: "m", withPass: "3/3", withoutPass: "0/3", delta: 1, costUsd: 1, secondsPerRun: 1 };
-  const clean = { at: "2026-12-01T00:00:00Z", row: { ...base, errors: 0 } };
-  const failed = { at: "2026-12-02T00:00:00Z", row: { ...base, errors: 2 } };
-  assert.equal(better(failed, clean), false);
-  assert.equal(better(clean, failed), true);
-  assert.equal(better({ ...clean, at: "2026-12-03T00:00:00Z" }, clean), true);
+test("rate and delta cells carry intervals and mark significant gains", () => {
+  assert.equal(rateCell({ k: 9, n: 10 }), "9/10 (60%–98%)");
+  assert.equal(rateCell({ k: 0, n: 0 }), "–");
+  assert.equal(deltaCell({ k: 3, n: 3 }, { k: 0, n: 3 }), "+100 pp [+21, +100] ▲");
+  assert.equal(deltaCell({ k: 2, n: 3 }, { k: 1, n: 3 }).endsWith("]"), true);
+});
+
+test("stale runs and runs against other plugin copies are not counted", () => {
+  const current = () => fp;
+  const fresh = loaded([run("x-behavior-1", "with", true, ["pm-essential-skills:x"]), run("x-behavior-1", "without", false)]);
+  const stale = loaded([run("x-behavior-1", "with", false)], ".", { "x-behavior-1": { ...fp, skill: "old" } });
+  const variant = loaded([run("x-behavior-1", "with", false)], "tmp/variant");
+  const { cells, meta } = pool([fresh, stale, variant], current);
+  const cell = cells.get("x-behavior-1\u0000claude-haiku-5-5");
+  assert.deepEqual(cell?.with, { k: 1, n: 1 });
+  assert.deepEqual(cell?.without, { k: 0, n: 1 });
+  assert.deepEqual(cell?.fired, { k: 1, n: 1 });
+  assert.equal(meta.stale, 1);
+});
+
+test("a cut-off run without a passing grader fails, and the report names versions", () => {
+  const p = pool([loaded([run("x-trigger-direct-1", "with", true, ["pm-essential-skills:x"], "Reached maximum number of turns (4)")])], () => fp);
+  assert.deepEqual(p.cells.get("x-trigger-direct-1\u0000claude-haiku-5-5")?.with, { k: 0, n: 1 });
+  const md = markdown(p);
+  assert.match(md, /Claude Code 2\.1\.334; plugin commits abcdef0; judge claude-sonnet-5-5/);
+  assert.match(md, /\| x-trigger-direct-1 \| claude-haiku-5-5 \| 0\/1 \(0%–79%\) \|/);
+});
+
+test("a trigger run cut off by the turn limit keeps its grader verdict; other errors do not count", () => {
+  const graded = (passed: boolean, error: string | null, c = "x-trigger-near-miss-1"): RunRecord => ({
+    ...run(c, "with", false, [], error),
+    graders: [{ name: "skill-silent", passed, scored: true, votes: null }],
+  });
+  const maxTurns = "exit 1: Reached maximum number of turns (4)";
+  assert.equal(outcome(graded(true, maxTurns)), true);
+  assert.equal(outcome(graded(false, maxTurns)), false);
+  assert.equal(outcome(graded(true, "cannot list tmp")), null);
+  assert.equal(outcome(graded(true, maxTurns, "x-behavior-1")), false);
 });
