@@ -131,7 +131,8 @@ function main(): number {
       version: pluginJson.version,
       path: relative(repo, plugin) || ".",
       commit: sh("git", ["rev-parse", "HEAD"], plugin),
-      dirty: sh("git", ["status", "--porcelain", "--", "skills", "evals", ".claude-plugin", "hooks"], plugin) !== "",
+      // Run records and RESULTS.md are output, not input; they must not mark the tree dirty.
+      dirty: sh("git", ["status", "--porcelain", "--", "skills", "evals", ".claude-plugin", "hooks", ":(exclude)evals/runs", ":(exclude)evals/RESULTS.md"], plugin) !== "",
     },
     config: { evalDir, caseGlob, runs: Number(runs), ablation, threshold: 1, maxCostUsd: Number(maxCost), concurrency: Number(arg(args, "--concurrency", "1")), allowTools: allowTools ?? null, scaffold: true, command: `claude ${evalArgs.join(" ").replaceAll(repo, ".")}` },
     environment: { os: process.platform, osRelease: release(), arch: arch(), node: process.version },
