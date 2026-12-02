@@ -72,3 +72,8 @@ test("a trigger run cut off by the turn limit keeps its grader verdict; other er
   assert.equal(outcome(graded(true, "cannot list tmp")), null);
   assert.equal(outcome(graded(true, maxTurns, "x-behavior-1")), false);
 });
+
+test("a run stopped by the usage limit measured nothing, even in a behavior case", () => {
+  const limited = { ...run("x-behavior-1", "with", false, [], "exit 1: You've hit your 5-hour limit · resets 7:50pm"), graders: [] };
+  assert.equal(outcome(limited), null);
+});

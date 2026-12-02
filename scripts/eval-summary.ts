@@ -45,6 +45,7 @@ export const skillOf = (caseName: string) => caseName.replace(/-(trigger|behavio
  */
 export function outcome(r: RunRecord): boolean | null {
   if (!r.error) return r.passed;
+  if (/hit your .*limit|rate limit|overloaded/i.test(r.error)) return null;
   if (kind(r.case) === "behavior") return false;
   if (!/maximum number of turns/.test(r.error)) return null;
   const scored = r.graders.filter((g) => g.scored);
