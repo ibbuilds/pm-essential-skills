@@ -77,3 +77,14 @@ test("a run stopped by the usage limit measured nothing, even in a behavior case
   const limited = { ...run("x-behavior-1", "with", false, [], "exit 1: You've hit your 5-hour limit · resets 7:50pm"), graders: [] };
   assert.equal(outcome(limited), null);
 });
+
+test("trigger results are reported per case set, so tuned cases cannot hide a generalization gap", () => {
+  const p = pool([loaded([
+    run("x-trigger-direct-1", "with", true),
+    run("x-trigger-reworded-9", "with", false),
+    run("x-trigger-near-miss-9", "with", true),
+  ])], () => fp);
+  const md = markdown(p, (c) => (c.endsWith("-9") ? "blind" : "development"));
+  assert.match(md, /\| claude-haiku-5-5 \| blind \| 0\/1 \(0%–79%\) \| 1\/1 \(21%–100%\) \|/);
+  assert.match(md, /\| claude-haiku-5-5 \| development \| 1\/1 \(21%–100%\) \| – \|/);
+});

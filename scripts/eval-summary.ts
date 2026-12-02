@@ -45,7 +45,7 @@ export const skillOf = (caseName: string) => caseName.replace(/-(trigger|behavio
  */
 export function outcome(r: RunRecord): boolean | null {
   if (!r.error) return r.passed;
-  if (/hit your .*limit|rate limit|overloaded/i.test(r.error)) return null;
+  if (/hit your .*limit|rate limit|overloaded|cannot list/i.test(r.error)) return null;
   if (kind(r.case) === "behavior") return false;
   if (!/maximum number of turns/.test(r.error)) return null;
   const scored = r.graders.filter((g) => g.scored);
@@ -120,7 +120,8 @@ export function pool(loaded: Loaded[], current: (caseName: string) => { case: st
   return { cells, meta };
 }
 
-export function markdown(pooled: ReturnType<typeof pool>): string {
+/** setOf names the trigger case set: "development" (tuned on), "unseen" or "blind" (never tuned on). */
+export function markdown(pooled: ReturnType<typeof pool>, setOf: (caseName: string) => string = () => "development"): string {
   const { cells, meta } = pooled;
   const models = [...new Set([...cells.keys()].map((k) => k.split("\u0000")[1]!))].sort();
   const skills = [...new Set([...cells.keys()].map((k) => skillOf(k.split("\u0000")[0]!)))].sort();
@@ -158,6 +159,15 @@ export function markdown(pooled: ReturnType<typeof pool>): string {
     const all = sum((_, mm) => mm === m);
     lines.push(`| ${m} | ${rateCell(pos.with)} | ${rateCell(neg.with)} | ${rateCell(beh.with)} | ${rateCell(beh.without)} | ${deltaCell(beh.with, beh.without)} | ${Math.round(median(all.tokens))} | ${Math.round(median(all.ms) / 1000)} | $${all.cost.toFixed(2)} |`);
   }
+  const sets = [...new Set([...cells.keys()].map((k) => k.split("\u0000")[0]!).filter((c) => kind(c) !== "behavior").map(setOf))].sort();
+  lines.push("", "## Trigger cases by set", "", "Development cases were used to write the descriptions; unseen cases were written before the 1.1 descriptions; blind cases were written by a model that never saw the descriptions and were run once, after the descriptions were frozen.", "", "| Model | Set | Recall | Near-miss silence |", "| --- | --- | --- | --- |");
+  for (const m of models)
+    for (const set of sets) {
+      const pos = sum((c, mm) => mm === m && kind(c) === "positive" && setOf(c) === set);
+      const neg = sum((c, mm) => mm === m && kind(c) === "near-miss" && setOf(c) === set);
+      if (pos.with.n + neg.with.n === 0) continue;
+      lines.push(`| ${m} | ${set} | ${rateCell(pos.with)} | ${rateCell(neg.with)} |`);
+    }
   lines.push("", "## By skill", "", "| Skill | Model | Trigger recall | Near-miss silence | Fired in behavior runs | Behavior with | Without | Delta |", "| --- | --- | --- | --- | --- | --- | --- | --- |");
   for (const s of skills)
     for (const m of models) {
@@ -194,7 +204,11 @@ if (import.meta.main) {
   const out = outIndex >= 0 ? args[outIndex + 1] : undefined;
   const dir = args.find((a, i) => !a.startsWith("--") && i !== outIndex + 1) ?? join("evals", "runs");
   const current = (c: string) => (existsSync(join("evals", c)) ? fingerprints(".", c) : null);
-  const text = markdown(pool(load(dir), current));
+  const setOf = (c: string) => {
+    const tags = existsSync(join("evals", c, "prompt.md")) ? (readFileSync(join("evals", c, "prompt.md"), "utf8").match(/^tags:\s*\[(.*)\]/m)?.[1] ?? "") : "";
+    return tags.includes("blind") ? "blind" : tags.includes("unseen") ? "unseen" : "development";
+  };
+  const text = markdown(pool(load(dir), current), setOf);
   if (out) writeFileSync(out, text, "utf8");
   else process.stdout.write(text);
 }

@@ -172,6 +172,8 @@ function main(): number {
   const out = join(recordRoot, runId);
   mkdirSync(out, { recursive: true });
   writeFileSync(join(out, "runs.jsonl"), lines.join("\n") + "\n");
+  // Final replies stay with the raw output (not committed): they can quote case material at length.
+  writeFileSync(join(rawDir, "texts.jsonl"), texts.join("\n") + "\n");
   writeFileSync(join(out, "manifest.json"), JSON.stringify({
     ...manifest,
     claudeCodeReported: agg.claudeVersion,
