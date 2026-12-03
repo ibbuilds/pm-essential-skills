@@ -1,6 +1,6 @@
 # PM Essential Skills v1: decision record
 
-Updated 2026-12-01. 1.0.0 is complete: catalog, hook, TypeScript tooling and evals on Opus 5.5, Sonnet 5.5 and Haiku 5.5 ([evals/RESULTS.md](../evals/RESULTS.md)). Lessons: asking before answering made `discover` worse (fixed: brief first, questions at the end) and made `plan-first` lose on a fully specified request (fixed: plan directly when budget, audience and scope are given); run evals with TMP outside the repo and one at a time to stay within the 5-hour usage window.
+Updated 2026-12-03. 1.1.0 rewrote every description to say the skill replaces a direct answer, which fixed Haiku activation without hurting Sonnet or Opus, and made every eval run reproducible ([docs/EVALS.md](EVALS.md)). 1.0.0 is complete: catalog, hook, TypeScript tooling and evals on Opus 5.5, Sonnet 5.5 and Haiku 5.5 ([evals/RESULTS.md](../evals/RESULTS.md)). Lessons: asking before answering made `discover` worse (fixed: brief first, questions at the end) and made `plan-first` lose on a fully specified request (fixed: plan directly when budget, audience and scope are given); run evals with TMP outside the repo and one at a time to stay within the 5-hour usage window.
 
 ## Catalog
 

@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.1.0 (2026-12-03)
+
+Skills now fire reliably on Haiku 5.5, and every eval result is reproducible. Method and evidence: [docs/EVALS.md](docs/EVALS.md); numbers: [evals/RESULTS.md](evals/RESULTS.md).
+
+### Activation
+
+- Every description now says "Call it before replying, instead of answering directly, when", and names the situation before the example phrases. No trigger phrases were added and nothing is enforced at runtime. On Haiku 5.5, unseen prompts that should fire a skill went from 22% to 79%, and a blind set written by a model that never saw the descriptions went from 49% to 92%. Near-misses stayed silent (339 of 340). Sonnet 5.5 and Opus 5.5 did not regress.
+- Root cause, established by controlled variants: the 1.0 descriptions listed what users say but never told the model that the skill replaces a direct answer, so Haiku answered short requests itself. The listing was not truncated, Haiku can route to skills (an all-caps "MUST be called FIRST" variant fired 85% of the time), and a rewrite that described what each skill produces did not help.
+- The four skills that showed no gain on Haiku in 1.0 (`discover`, `pause`, `unstuck`, `humanize`) now beat the no-plugin baseline there by 70 to 90 points. In 1.0 they mostly did not fire, and the eval runs never granted the web and edit tools some cases need.
+
+### Evaluation
+
+- `npm run eval:run` wraps `claude plugin eval` and records, per run: Claude Code version, model ids requested and observed, judge, plugin version and commit, configuration, environment, every grader verdict and judge vote, the skills and tools called, tokens, latency and cost. `--harvest` records an eval whose recorder died.
+- `npm run eval:summary` counts only runs whose case, skill and listing fingerprints match the current files, reports 95% Wilson intervals and Newcombe intervals for with/without deltas, and splits trigger results into development, unseen and blind cases.
+- 40 unseen and 56 blind trigger cases. Behavior cases record whether the skill fired, and `unstuck-behavior-1` checks the actual fix.
+- LLM judges were checked against 19 hand-labeled samples (`scripts/judge-calibration.ts`): Sonnet 5.5 agreed on 55 of 55 verdicts, Haiku 5.5 on 56 of 56. A grader that referred to text the judge never sees (`humanize-behavior-2`, "shorter than the original") now states the bound. The 1.0 "grader noise" explanation for Sonnet's one loss was wrong: the grader asked for the wrong thing, and now checks the outcome.
+- Runs stopped by the usage limit or a sandbox error are left out instead of scored as failures; runs cut off by the turn limit keep their trigger verdict. `verify` graders require the plugin prefix because Claude Code ships a built-in `verify`.
+
 ## 1.0.0 (2026-12-01)
 
 First release. Seven skills for the work before and around building: `discover`, `challenge`, `verify`, `plan-first`, `unstuck`, `pause`, `never-again`, plus `humanize` for writing. Evaluated on Opus 5.5, Sonnet 5.5 and Haiku 5.5 ([evals/RESULTS.md](evals/RESULTS.md)).

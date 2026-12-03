@@ -4,15 +4,15 @@ A Claude Code plugin for the thinking that comes before and around the work: dec
 
 Each skill starts on its own when the situation fits, and you can call one by name, such as `/pm-essential-skills:challenge`. It works for any kind of work, not only code. It pairs with [SWE Essential Skills](https://github.com/ibbuilds/swe-essential-skills), which owns specs, technology choices and the software lifecycle.
 
-**Status:** 1.0.0. Every skill beats Claude without the plugin on at least one outcome-graded case on Opus 5.5 and on Sonnet 5.5, 3 runs per arm:
+**Status:** 1.1.0. Evaluated on Claude Code 2.1.334 with Opus 5.5, Sonnet 5.5 and Haiku 5.5; every run records its versions, commit, configuration, tokens, latency and cost ([docs/EVALS.md](docs/EVALS.md)).
 
-| Model | Behavior cases (better / tie / worse) | Trigger cases correct in 3 of 3 runs |
-| --- | --- | --- |
-| Opus 5.5 | 16 / 5 / 0 | 68 of 68 |
-| Sonnet 5.5 | 15 / 5 / 1 | 63 of 68 |
-| Haiku 5.5 | 6 / 14 / 1 | 42 of 68 |
+| Model | Skill fires when it should | Stays silent on near-misses | Behavior cases passed, with / without plugin |
+| --- | --- | --- | --- |
+| Opus 5.5 | 192 of 192 | 136 of 136 | 54 of 54 / 16 of 54 |
+| Sonnet 5.5 | 283 of 288 | 203 of 204 | 92 of 100 / 24 of 100 |
+| Haiku 5.5 | 431 of 480 | 339 of 340 | 74 of 99 / 25 of 97 |
 
-Sonnet's one loss is grader noise (every run fixed the bug), and its misses are short reworded prompts. On Haiku, skills fire on direct requests but often miss reworded ones, and `discover`, `pause`, `unstuck` and `humanize` show no gain; there, call a skill by name or use Sonnet or Opus. Full table: [evals/RESULTS.md](evals/RESULTS.md).
+On a blind set of 56 prompts written by a model that never saw the skill descriptions, skills fired on 147 of 160 Haiku runs, 95 of 96 Sonnet runs and 64 of 64 Opus runs, with no false positives. Haiku still misses some terse reworded prompts, mostly for `unstuck` and `plan-first`. Full tables: [evals/RESULTS.md](evals/RESULTS.md).
 
 ## Install
 
@@ -81,7 +81,7 @@ npm run lint
 npm run validate
 ```
 
-The skill standard is in [.claude/CLAUDE.md](.claude/CLAUDE.md), and eval cases are in [evals/](evals).
+The skill standard is in [.claude/CLAUDE.md](.claude/CLAUDE.md), and eval cases are in [evals/](evals). `npm run eval:run -- --case '<glob>' --model <id>` runs cases and records versions, commit, configuration, tokens, latency and cost under `evals/runs/`; `npm run eval:summary` turns current records into [evals/RESULTS.md](evals/RESULTS.md). The method, sample sizes and activation findings are in [docs/EVALS.md](docs/EVALS.md).
 
 ## Credits
 

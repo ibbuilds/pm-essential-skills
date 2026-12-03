@@ -1,0 +1,109 @@
+{
+  "runId": "20261202T031706Z-opus-5-5-unstuck-trigger-",
+  "startedAt": "2026-12-02T03:17:06.378Z",
+  "claudeCode": "2.1.334 (Claude Code)",
+  "model": "claude-opus-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.0.0",
+    "path": "C:\\Users\\ib\\AppData\\Local\\Temp\\pm-variants\\base",
+    "commit": "",
+    "dirty": false
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "unstuck-trigger-*",
+    "runs": 2,
+    "ablation": "none",
+    "threshold": 1,
+    "maxCostUsd": 4,
+    "concurrency": 4,
+    "allowTools": null,
+    "scaffold": true,
+    "command": "claude plugin eval C:\\Users\\ib\\AppData\\Local\\Temp\\pm-variants\\base --case unstuck-trigger-* --runs 2 --model claude-opus-5-5 --judge-model claude-sonnet-5-5 --ablation none --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 4 --output-dir .\\tmp\\eval-runs\\20261202T031706Z-opus-5-5-unstuck-trigger- --report .\\tmp\\eval-runs\\20261202T031706Z-opus-5-5-unstuck-trigger-\\report.html --concurrency 4 --trust-plugin"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.334",
+  "modelsObserved": [
+    "claude-opus-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-02T03:18:24.355Z",
+  "wallSeconds": 78,
+  "costUsd": 2.0750094,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "unstuck-trigger-direct-1": {
+      "case": "3561e48d0bfa15ab",
+      "skill": "9740fa155bc6049e",
+      "listing": "e947d4b7a95176f3"
+    },
+    "unstuck-trigger-direct-2": {
+      "case": "b67d22b2f477e23e",
+      "skill": "9740fa155bc6049e",
+      "listing": "e947d4b7a95176f3"
+    },
+    "unstuck-trigger-near-miss-1": {
+      "case": "15485b71edf26a90",
+      "skill": "9740fa155bc6049e",
+      "listing": "e947d4b7a95176f3"
+    },
+    "unstuck-trigger-near-miss-2": {
+      "case": "0cfb1f9ef78d2552",
+      "skill": "9740fa155bc6049e",
+      "listing": "e947d4b7a95176f3"
+    },
+    "unstuck-trigger-near-miss-3": {
+      "case": "f398e048e6460d88",
+      "skill": "9740fa155bc6049e",
+      "listing": "e947d4b7a95176f3"
+    },
+    "unstuck-trigger-near-miss-4": {
+      "case": "cced8a46d18547e9",
+      "skill": "9740fa155bc6049e",
+      "listing": "e947d4b7a95176f3"
+    },
+    "unstuck-trigger-near-miss-5": {
+      "case": "eb6afe743754b2b5",
+      "skill": "9740fa155bc6049e",
+      "listing": "e947d4b7a95176f3"
+    },
+    "unstuck-trigger-reworded-1": {
+      "case": "8196c4b5124e2c25",
+      "skill": "9740fa155bc6049e",
+      "listing": "e947d4b7a95176f3"
+    },
+    "unstuck-trigger-reworded-2": {
+      "case": "9a6be191f1e7f7dc",
+      "skill": "9740fa155bc6049e",
+      "listing": "e947d4b7a95176f3"
+    },
+    "unstuck-trigger-reworded-3": {
+      "case": "166062dcdc4270c7",
+      "skill": "9740fa155bc6049e",
+      "listing": "e947d4b7a95176f3"
+    },
+    "unstuck-trigger-reworded-4": {
+      "case": "ddc2b5a1fd3f16a8",
+      "skill": "9740fa155bc6049e",
+      "listing": "e947d4b7a95176f3"
+    },
+    "unstuck-trigger-reworded-5": {
+      "case": "012176361ee1af51",
+      "skill": "9740fa155bc6049e",
+      "listing": "e947d4b7a95176f3"
+    },
+    "unstuck-trigger-reworded-6": {
+      "case": "5b259b721fcb93d4",
+      "skill": "9740fa155bc6049e",
+      "listing": "e947d4b7a95176f3"
+    }
+  }
+}
