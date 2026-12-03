@@ -1,0 +1,139 @@
+{
+  "runId": "20261203T063123Z-haiku-5-5-plan-first-trigger-",
+  "startedAt": "2026-12-03T06:31:23.674Z",
+  "claudeCode": "2.1.335 (Claude Code)",
+  "model": "claude-haiku-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.1.0",
+    "path": "C:\\Users\\ib\\AppData\\Local\\Temp\\pm-variants\\build",
+    "commit": "",
+    "dirty": false
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "plan-first-trigger-*",
+    "runs": 5,
+    "ablation": "none",
+    "threshold": 1,
+    "maxCostUsd": 2,
+    "concurrency": 4,
+    "allowTools": null,
+    "scaffold": true,
+    "command": "claude plugin eval C:\\Users\\ib\\AppData\\Local\\Temp\\pm-variants\\build --case plan-first-trigger-* --runs 5 --model claude-haiku-5-5 --judge-model claude-sonnet-5-5 --ablation none --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 2 --output-dir .\\tmp\\eval-runs\\20261203T063123Z-haiku-5-5-plan-first-trigger- --report .\\tmp\\eval-runs\\20261203T063123Z-haiku-5-5-plan-first-trigger-\\report.html --concurrency 4 --trust-plugin"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.335",
+  "modelsObserved": [
+    "claude-haiku-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-03T06:35:54.168Z",
+  "wallSeconds": 270,
+  "costUsd": 0.4434435299999999,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "plan-first-trigger-direct-2": {
+      "case": "a9f3dfd251471b7a",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-near-miss-1": {
+      "case": "7558f918e91a4a70",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-near-miss-2": {
+      "case": "4586a14e181ef0f2",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-near-miss-3": {
+      "case": "18fa0f34bc4cc8d9",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-near-miss-4": {
+      "case": "356daabdc5814fd0",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-near-miss-5": {
+      "case": "f2811165a3c49b86",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-near-miss-6": {
+      "case": "2e0949eb23a0d95c",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-near-miss-7": {
+      "case": "1e4f46da8e4ce14f",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-near-miss-8": {
+      "case": "cc4369e2bcbe25cc",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-near-miss-9": {
+      "case": "57802cd8fa5b5728",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-reworded-1": {
+      "case": "b50924e95b5ace69",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-reworded-2": {
+      "case": "2a530cb4236ee3eb",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-reworded-3": {
+      "case": "970ac5cbdd0462ba",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-reworded-4": {
+      "case": "c50c0208b6c721fc",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-reworded-5": {
+      "case": "2dad73feb032fddd",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-reworded-6": {
+      "case": "63fa65ee25903845",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-reworded-7": {
+      "case": "80ee1dd998c52d6b",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-reworded-8": {
+      "case": "6009efa962f1821a",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-reworded-9": {
+      "case": "cffaacb1ea7f268e",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    }
+  }
+}

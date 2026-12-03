@@ -25,6 +25,8 @@ A pass rate from n runs has a 95% Wilson interval. Trigger outcomes are binary a
 | Sonnet 5.5 | 3 | Near ceiling; regressions show up in pooled rates |
 | Opus 5.5 | 2 to 3 | Near ceiling and the most expensive |
 
+After a change to one skill, a targeted regression replaces the full campaign. A description edit changes the listing every trigger case sees, so all trigger cases are rerun (Haiku 5, Sonnet 2, Opus 1 run per case; pooled over 160+ cases this still bounds each model within a few points). Behavior cases are rerun only for the changed skill. The other skills' behavior runs carry over through [`evals/listing-carry.json`](../evals/listing-carry.json), which names the listing change and the skill it touched; RESULTS.md counts the carried runs. Trigger runs never carry over.
+
 Decisions are made on **pooled** rates (all positives of a set, all near-misses of a set), where n is in the hundreds and the interval is a few points wide, never on a single case. Behavior cases use 5 runs per arm; the with/without delta is reported with a Newcombe interval and marked ▲ or ▼ only when the interval excludes zero.
 
 ## What every run records
@@ -71,15 +73,21 @@ Blind set (56 prompts, never used for tuning), before → after:
 | Sonnet 5.5 | 94/96 → 95/96 | 72/72 → 72/72 |
 | Opus 5.5 | not run → 64/64 | not run → 48/48 |
 
+The 1.1.0 release, with plan-first's build example, was rerun on every trigger case: blind positives fired on 146/160 Haiku runs, 63/64 Sonnet runs (2 per case) and 32/32 Opus runs (1 per case), with every blind near-miss silent.
+
 What remains on Haiku: a problem described as "I did X, then Y, still broken" without a stock phrase (unstuck) and a correction bundled with a concrete redo task (never-again) are sometimes answered directly. These are model behavior on terse prompts, not a missing trigger phrase; adding the failing prompts' wording would only fit the test.
 
 ## Behavior: does the outcome improve?
 
-Each behavior case runs with and without the plugin (Haiku and Sonnet 5 runs per arm, Opus 3), with Write, Edit, WebSearch and WebFetch granted. Graders check the outcome (the bug is fixed, the claim is corrected, the email keeps its facts), not the skill's format. Current numbers are in [evals/RESULTS.md](../evals/RESULTS.md); with the plugin, every model beats the baseline by 47 to 65 points, and each delta's 95% interval excludes zero.
+Each behavior case runs with and without the plugin (Haiku and Sonnet 5 runs per arm, Opus 3), with Write, Edit, WebSearch and WebFetch granted. Graders check the outcome (the bug is fixed, the claim is corrected, the email keeps its facts), not the skill's format. Current numbers are in [evals/RESULTS.md](../evals/RESULTS.md); with the plugin, every model beats the baseline by 44 to 64 points, and each delta's 95% interval excludes zero.
 
 Why four skills showed no gain on Haiku in 1.0: `discover`, `pause`, `unstuck` and `humanize` rarely fired, so both arms were plain Haiku. The runs also granted only Write, so cases that need web search or file edits could not succeed in either arm. With the 1.1 descriptions and the right tools, the skill fired in nearly every Haiku behavior run, and those four skills now gain 40 to 90 points there.
 
-Not yet significant on Haiku: `never-again` (+30), `plan-first` (+27) and `verify` (+20); their intervals still include zero. `verify` is not significant on any model, because models already pass most of its cases without the skill (11/15 Haiku, 12/15 Sonnet, 7/9 Opus); its cases need harder claims to show a difference. On `plan-first-behavior-1` ("Build me a booking system for my yoga studio"), Haiku starts coding instead of planning: the description's examples name no software build. Fixing that means changing a description, which invalidates every trigger fingerprint and needs a full rerun, so it is left for the next release.
+Not yet significant on Haiku: `never-again`, `plan-first` and `verify` (exact deltas in RESULTS.md); their intervals still include zero. What the evidence shows for each:
+
+- `plan-first`: Haiku built "a website for my bakery" directly until the description named building an app, site or system as an example (0/5 to 5/5). "Build me a booking system for my yoga studio" still goes straight to code on Haiku: wording that asks to plan "before acting" fired on 4 of 13 runs there but lowered recall on question-style requests, so it was not adopted ([activation-experiment](activation-experiment/README.md#plan-first-in-110)). Sonnet and Opus fire plan-first on every run. In the release rerun, Opus passed `plan-first-behavior-1` on 1 of 3 runs: two replies followed the three questions with an extra "also tell me" list, which the grader rightly counts as a fourth question. The skill body did not change, and the previous Opus record was 3 of 3, so this reads as variance at 3 runs; it is reported, not tuned away.
+- `never-again`: the skill fires on Haiku, but in most runs Haiku offers a `CLAUDE.md` line and a hook as two options instead of the one fix the skill asks for; the judge, checked by hand, is right to fail those. The replies are still usable, so neither the skill nor the grader was changed.
+- `verify`: models already pass most verify cases without the plugin (well-known claims they can check from memory or the web). `verify-behavior-4` was written to be harder: a draft summary misstates four figures from a report in the folder, and the user only asks to tighten it. Every model caught all four with and without the plugin (Haiku and Sonnet 5 of 5 runs per arm, Opus 3 of 3), citing the report. With the source at hand, models already cross-check; no realistic case found so far separates the arms, so none is claimed.
 
 ## Pitfalls found while building this
 

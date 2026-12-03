@@ -1,0 +1,109 @@
+{
+  "runId": "20261203T064204Z-haiku-5-5-discover-trigger-",
+  "startedAt": "2026-12-03T06:42:04.938Z",
+  "claudeCode": "2.1.335 (Claude Code)",
+  "model": "claude-haiku-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.1.0",
+    "path": "C:\\Users\\ib\\AppData\\Local\\Temp\\pm-variants\\build",
+    "commit": "",
+    "dirty": false
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "discover-trigger-*",
+    "runs": 3,
+    "ablation": "none",
+    "threshold": 1,
+    "maxCostUsd": 2,
+    "concurrency": 4,
+    "allowTools": null,
+    "scaffold": true,
+    "command": "claude plugin eval C:\\Users\\ib\\AppData\\Local\\Temp\\pm-variants\\build --case discover-trigger-* --runs 3 --model claude-haiku-5-5 --judge-model claude-sonnet-5-5 --ablation none --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 2 --output-dir .\\tmp\\eval-runs\\20261203T064204Z-haiku-5-5-discover-trigger- --report .\\tmp\\eval-runs\\20261203T064204Z-haiku-5-5-discover-trigger-\\report.html --concurrency 4 --trust-plugin"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.335",
+  "modelsObserved": [
+    "claude-haiku-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-03T06:44:27.234Z",
+  "wallSeconds": 142,
+  "costUsd": 0.11621626000000003,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "discover-trigger-direct-1": {
+      "case": "63113f3c396a40f4",
+      "skill": "fb3c562358ffa991",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "discover-trigger-near-miss-1": {
+      "case": "0e9827952ad2d008",
+      "skill": "fb3c562358ffa991",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "discover-trigger-near-miss-2": {
+      "case": "b74ec32928ad0078",
+      "skill": "fb3c562358ffa991",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "discover-trigger-near-miss-3": {
+      "case": "1f0260b51c3fed72",
+      "skill": "fb3c562358ffa991",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "discover-trigger-near-miss-4": {
+      "case": "2fe45bfa8cbc149b",
+      "skill": "fb3c562358ffa991",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "discover-trigger-near-miss-5": {
+      "case": "ce70427e36a524fd",
+      "skill": "fb3c562358ffa991",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "discover-trigger-reworded-1": {
+      "case": "3b5e0c3743852ef2",
+      "skill": "fb3c562358ffa991",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "discover-trigger-reworded-2": {
+      "case": "b425554137fd6949",
+      "skill": "fb3c562358ffa991",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "discover-trigger-reworded-3": {
+      "case": "8fde6c18995bac8f",
+      "skill": "fb3c562358ffa991",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "discover-trigger-reworded-4": {
+      "case": "f67598b5a025acaf",
+      "skill": "fb3c562358ffa991",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "discover-trigger-reworded-5": {
+      "case": "18ff821856856418",
+      "skill": "fb3c562358ffa991",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "discover-trigger-reworded-6": {
+      "case": "7744c01d328e92ca",
+      "skill": "fb3c562358ffa991",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "discover-trigger-reworded-7": {
+      "case": "878a0af743b3dc5f",
+      "skill": "fb3c562358ffa991",
+      "listing": "2fd404a48bbd6d77"
+    }
+  }
+}

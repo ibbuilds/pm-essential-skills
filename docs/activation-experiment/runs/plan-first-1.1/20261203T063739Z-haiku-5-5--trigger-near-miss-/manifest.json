@@ -1,0 +1,264 @@
+{
+  "runId": "20261203T063739Z-haiku-5-5--trigger-near-miss-",
+  "startedAt": "2026-12-03T06:37:39.677Z",
+  "claudeCode": "2.1.335 (Claude Code)",
+  "model": "claude-haiku-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.1.0",
+    "path": "C:\\Users\\ib\\AppData\\Local\\Temp\\pm-variants\\build",
+    "commit": "",
+    "dirty": false
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "*-trigger-near-miss-*",
+    "runs": 3,
+    "ablation": "none",
+    "threshold": 1,
+    "maxCostUsd": 3,
+    "concurrency": 4,
+    "allowTools": null,
+    "scaffold": true,
+    "command": "claude plugin eval C:\\Users\\ib\\AppData\\Local\\Temp\\pm-variants\\build --case *-trigger-near-miss-* --runs 3 --model claude-haiku-5-5 --judge-model claude-sonnet-5-5 --ablation none --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 3 --output-dir .\\tmp\\eval-runs\\20261203T063739Z-haiku-5-5--trigger-near-miss- --report .\\tmp\\eval-runs\\20261203T063739Z-haiku-5-5--trigger-near-miss-\\report.html --concurrency 4 --trust-plugin"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.335",
+  "modelsObserved": [
+    "claude-haiku-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-03T06:42:04.693Z",
+  "wallSeconds": 265,
+  "costUsd": 0.5379156100000001,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "challenge-trigger-near-miss-1": {
+      "case": "16fae932f9f6dce2",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "challenge-trigger-near-miss-2": {
+      "case": "70dc69cf7fa93c43",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "challenge-trigger-near-miss-3": {
+      "case": "b4b0da8f7bd6b90d",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "challenge-trigger-near-miss-4": {
+      "case": "2e1fc0e6649c6873",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "challenge-trigger-near-miss-5": {
+      "case": "8a2a442ed15dfc4f",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "discover-trigger-near-miss-1": {
+      "case": "0e9827952ad2d008",
+      "skill": "fb3c562358ffa991",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "discover-trigger-near-miss-2": {
+      "case": "b74ec32928ad0078",
+      "skill": "fb3c562358ffa991",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "discover-trigger-near-miss-3": {
+      "case": "1f0260b51c3fed72",
+      "skill": "fb3c562358ffa991",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "discover-trigger-near-miss-4": {
+      "case": "2fe45bfa8cbc149b",
+      "skill": "fb3c562358ffa991",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "discover-trigger-near-miss-5": {
+      "case": "ce70427e36a524fd",
+      "skill": "fb3c562358ffa991",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "humanize-trigger-near-miss-1": {
+      "case": "f03114ac766dee24",
+      "skill": "5d5abec895a3375b",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "humanize-trigger-near-miss-2": {
+      "case": "6bb211a662fa0e1c",
+      "skill": "5d5abec895a3375b",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "humanize-trigger-near-miss-3": {
+      "case": "4de359aef4238525",
+      "skill": "5d5abec895a3375b",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "humanize-trigger-near-miss-4": {
+      "case": "6ae58b5215971a39",
+      "skill": "5d5abec895a3375b",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "never-again-trigger-near-miss-1": {
+      "case": "e9af4eaa9e1c90cb",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "never-again-trigger-near-miss-2": {
+      "case": "63620746ad9dc74d",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "never-again-trigger-near-miss-3": {
+      "case": "8454559c1e78fe26",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "never-again-trigger-near-miss-4": {
+      "case": "128d0ce43eb0507c",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "never-again-trigger-near-miss-5": {
+      "case": "e8f296f935aa6415",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "never-again-trigger-near-miss-6": {
+      "case": "51a85c72b4d6fb6d",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "never-again-trigger-near-miss-7": {
+      "case": "c0d0d6549393b36d",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "pause-trigger-near-miss-1": {
+      "case": "1b319a51ddac9944",
+      "skill": "d394536fc86b8474",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "pause-trigger-near-miss-2": {
+      "case": "e022f6ccd79ca159",
+      "skill": "d394536fc86b8474",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "pause-trigger-near-miss-3": {
+      "case": "725da854680fda6f",
+      "skill": "d394536fc86b8474",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "pause-trigger-near-miss-4": {
+      "case": "b6e9fb024be8688c",
+      "skill": "d394536fc86b8474",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-near-miss-1": {
+      "case": "7558f918e91a4a70",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-near-miss-2": {
+      "case": "4586a14e181ef0f2",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-near-miss-3": {
+      "case": "18fa0f34bc4cc8d9",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-near-miss-4": {
+      "case": "356daabdc5814fd0",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-near-miss-5": {
+      "case": "f2811165a3c49b86",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-near-miss-6": {
+      "case": "2e0949eb23a0d95c",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-near-miss-7": {
+      "case": "1e4f46da8e4ce14f",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-near-miss-8": {
+      "case": "cc4369e2bcbe25cc",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "plan-first-trigger-near-miss-9": {
+      "case": "57802cd8fa5b5728",
+      "skill": "09169d6c627898ce",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "unstuck-trigger-near-miss-1": {
+      "case": "15485b71edf26a90",
+      "skill": "9ec5450ea0646300",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "unstuck-trigger-near-miss-2": {
+      "case": "0cfb1f9ef78d2552",
+      "skill": "9ec5450ea0646300",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "unstuck-trigger-near-miss-3": {
+      "case": "f398e048e6460d88",
+      "skill": "9ec5450ea0646300",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "unstuck-trigger-near-miss-4": {
+      "case": "cced8a46d18547e9",
+      "skill": "9ec5450ea0646300",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "unstuck-trigger-near-miss-5": {
+      "case": "eb6afe743754b2b5",
+      "skill": "9ec5450ea0646300",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "verify-trigger-near-miss-1": {
+      "case": "06ac8c990738c7c0",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "verify-trigger-near-miss-2": {
+      "case": "b376be68233fdc3e",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "verify-trigger-near-miss-3": {
+      "case": "dff52100fc6861a7",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "verify-trigger-near-miss-4": {
+      "case": "f1141cb9d5241ea6",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "2fd404a48bbd6d77"
+    },
+    "verify-trigger-near-miss-5": {
+      "case": "2540c4834e0284fd",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "2fd404a48bbd6d77"
+    }
+  }
+}

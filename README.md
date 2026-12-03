@@ -8,11 +8,11 @@ Each skill starts on its own when the situation fits, and you can call one by na
 
 | Model | Skill fires when it should | Stays silent on near-misses | Behavior cases passed, with / without plugin |
 | --- | --- | --- | --- |
-| Opus 5.5 | 192 of 192 | 136 of 136 | 63 of 63 / 25 of 63 |
-| Sonnet 5.5 | 283 of 288 | 203 of 204 | 97 of 105 / 29 of 105 |
-| Haiku 5.5 | 431 of 480 | 339 of 340 | 79 of 104 / 30 of 102 |
+| Opus 5.5 | 96 of 96 | 68 of 68 | 63 of 66 / 28 of 66 |
+| Sonnet 5.5 | 190 of 192 | 135 of 136 | 103 of 110 / 33 of 110 |
+| Haiku 5.5 | 432 of 480 | 337 of 339 | 85 of 109 / 36 of 107 |
 
-On a blind set of 56 prompts written by a model that never saw the skill descriptions, skills fired on 147 of 160 Haiku runs, 95 of 96 Sonnet runs and 64 of 64 Opus runs, with no false positives. Haiku still misses some terse reworded prompts, mostly for `unstuck` and `plan-first`. Full tables: [evals/RESULTS.md](evals/RESULTS.md).
+On a blind set of 56 prompts written by a model that never saw the skill descriptions, skills fired on 146 of 160 Haiku runs, 63 of 64 Sonnet runs and 32 of 32 Opus runs, with no false positives. Haiku still misses some terse reworded prompts, mostly for `unstuck`, and still builds "build me a booking system" requests without planning first. Full tables: [evals/RESULTS.md](evals/RESULTS.md).
 
 ## Install
 

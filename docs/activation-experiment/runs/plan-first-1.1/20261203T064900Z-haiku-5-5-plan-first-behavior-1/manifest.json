@@ -1,0 +1,49 @@
+{
+  "runId": "20261203T064900Z-haiku-5-5-plan-first-behavior-1",
+  "startedAt": "2026-12-03T06:49:00.647Z",
+  "claudeCode": "2.1.335 (Claude Code)",
+  "model": "claude-haiku-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.1.0",
+    "path": "C:\\Users\\ib\\AppData\\Local\\Temp\\pm-variants\\build2",
+    "commit": "",
+    "dirty": false
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "plan-first-behavior-1",
+    "runs": 5,
+    "ablation": "none",
+    "threshold": 1,
+    "maxCostUsd": 2,
+    "concurrency": 4,
+    "allowTools": "Write,Edit,WebSearch,WebFetch",
+    "scaffold": true,
+    "command": "claude plugin eval C:\\Users\\ib\\AppData\\Local\\Temp\\pm-variants\\build2 --case plan-first-behavior-1 --runs 5 --model claude-haiku-5-5 --judge-model claude-sonnet-5-5 --ablation none --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 2 --output-dir .\\tmp\\eval-runs\\20261203T064900Z-haiku-5-5-plan-first-behavior-1 --report .\\tmp\\eval-runs\\20261203T064900Z-haiku-5-5-plan-first-behavior-1\\report.html --concurrency 4 --trust-plugin --allow-tools Write Edit WebSearch WebFetch"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.335",
+  "modelsObserved": [
+    "claude-haiku-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-03T06:51:21.525Z",
+  "wallSeconds": 141,
+  "costUsd": 0.08844576000000001,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "plan-first-behavior-1": {
+      "case": "c0348e1044cbc9fc",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    }
+  }
+}
