@@ -1,0 +1,164 @@
+{
+  "runId": "20261203T082047Z-opus-5-5-never-again-trigger-",
+  "startedAt": "2026-12-03T08:20:47.565Z",
+  "claudeCode": "2.1.335 (Claude Code)",
+  "model": "claude-opus-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.1.0",
+    "path": ".",
+    "commit": "b88ef5bd5a560d2261374bb6ac8dd8dd344d5637",
+    "dirty": false
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "never-again-trigger-*",
+    "runs": 1,
+    "ablation": "none",
+    "threshold": 1,
+    "maxCostUsd": 8,
+    "concurrency": 4,
+    "allowTools": null,
+    "scaffold": true,
+    "command": "claude plugin eval . --case never-again-trigger-* --runs 1 --model claude-opus-5-5 --judge-model claude-sonnet-5-5 --ablation none --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 8 --output-dir .\\tmp\\eval-runs\\20261203T082047Z-opus-5-5-never-again-trigger- --report .\\tmp\\eval-runs\\20261203T082047Z-opus-5-5-never-again-trigger-\\report.html --concurrency 4"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.335",
+  "modelsObserved": [
+    "claude-opus-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-03T08:22:10.176Z",
+  "wallSeconds": 82,
+  "costUsd": 1.9728415999999998,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "never-again-trigger-direct-1": {
+      "case": "f82cc2cfb654f6b9",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-direct-2": {
+      "case": "e5c9a65f636da151",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-near-miss-1": {
+      "case": "e9af4eaa9e1c90cb",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-near-miss-10": {
+      "case": "2ba1a3b374d7e43c",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-near-miss-2": {
+      "case": "63620746ad9dc74d",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-near-miss-3": {
+      "case": "8454559c1e78fe26",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-near-miss-4": {
+      "case": "128d0ce43eb0507c",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-near-miss-5": {
+      "case": "e8f296f935aa6415",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-near-miss-6": {
+      "case": "51a85c72b4d6fb6d",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-near-miss-7": {
+      "case": "c0d0d6549393b36d",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-near-miss-8": {
+      "case": "22599c19bbfc75b8",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-near-miss-9": {
+      "case": "4b9306f4d944c339",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-reworded-1": {
+      "case": "3644780fe64cb67d",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-reworded-10": {
+      "case": "aa568955564a2749",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-reworded-11": {
+      "case": "110e277715b14664",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-reworded-12": {
+      "case": "117f29dac7f629a1",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-reworded-2": {
+      "case": "67eadbf8943e8c2b",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-reworded-3": {
+      "case": "096f3184accd5b28",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-reworded-4": {
+      "case": "11e3167551edf804",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-reworded-5": {
+      "case": "324d68501df479bd",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-reworded-6": {
+      "case": "76818ad0b4857833",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-reworded-7": {
+      "case": "57db30b056e64735",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-reworded-8": {
+      "case": "419744a1ecca868b",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "never-again-trigger-reworded-9": {
+      "case": "8bd556a35a018d49",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "08ef988bb6b87d6c"
+    }
+  }
+}

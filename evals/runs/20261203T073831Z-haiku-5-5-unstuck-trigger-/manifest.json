@@ -1,0 +1,144 @@
+{
+  "runId": "20261203T073831Z-haiku-5-5-unstuck-trigger-",
+  "startedAt": "2026-12-03T07:38:31.546Z",
+  "claudeCode": "2.1.335 (Claude Code)",
+  "model": "claude-haiku-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.1.0",
+    "path": ".",
+    "commit": "b88ef5bd5a560d2261374bb6ac8dd8dd344d5637",
+    "dirty": false
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "unstuck-trigger-*",
+    "runs": 5,
+    "ablation": "none",
+    "threshold": 1,
+    "maxCostUsd": 8,
+    "concurrency": 4,
+    "allowTools": null,
+    "scaffold": true,
+    "command": "claude plugin eval . --case unstuck-trigger-* --runs 5 --model claude-haiku-5-5 --judge-model claude-sonnet-5-5 --ablation none --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 8 --output-dir .\\tmp\\eval-runs\\20261203T073831Z-haiku-5-5-unstuck-trigger- --report .\\tmp\\eval-runs\\20261203T073831Z-haiku-5-5-unstuck-trigger-\\report.html --concurrency 4"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.335",
+  "modelsObserved": [
+    "claude-haiku-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-03T07:44:19.039Z",
+  "wallSeconds": 347,
+  "costUsd": 0.27829714000000005,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "unstuck-trigger-direct-1": {
+      "case": "3561e48d0bfa15ab",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-direct-2": {
+      "case": "b67d22b2f477e23e",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-near-miss-1": {
+      "case": "15485b71edf26a90",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-near-miss-2": {
+      "case": "0cfb1f9ef78d2552",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-near-miss-3": {
+      "case": "f398e048e6460d88",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-near-miss-4": {
+      "case": "cced8a46d18547e9",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-near-miss-5": {
+      "case": "eb6afe743754b2b5",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-near-miss-6": {
+      "case": "bbe5917e5c3dc030",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-near-miss-7": {
+      "case": "37df3b6092b9bb54",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-near-miss-8": {
+      "case": "58dd45ba2460cb3d",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-reworded-1": {
+      "case": "8196c4b5124e2c25",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-reworded-10": {
+      "case": "1bc1bbf273791cc6",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-reworded-2": {
+      "case": "9a6be191f1e7f7dc",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-reworded-3": {
+      "case": "166062dcdc4270c7",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-reworded-4": {
+      "case": "ddc2b5a1fd3f16a8",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-reworded-5": {
+      "case": "012176361ee1af51",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-reworded-6": {
+      "case": "5b259b721fcb93d4",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-reworded-7": {
+      "case": "501702a31a14e401",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-reworded-8": {
+      "case": "a005f5eb55fbd157",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "unstuck-trigger-reworded-9": {
+      "case": "fd6478d56d973f73",
+      "skill": "9ec5450ea0646300",
+      "listing": "08ef988bb6b87d6c"
+    }
+  }
+}

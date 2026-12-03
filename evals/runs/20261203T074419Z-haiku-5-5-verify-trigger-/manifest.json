@@ -1,0 +1,139 @@
+{
+  "runId": "20261203T074419Z-haiku-5-5-verify-trigger-",
+  "startedAt": "2026-12-03T07:44:19.294Z",
+  "claudeCode": "2.1.335 (Claude Code)",
+  "model": "claude-haiku-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.1.0",
+    "path": ".",
+    "commit": "b88ef5bd5a560d2261374bb6ac8dd8dd344d5637",
+    "dirty": false
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "verify-trigger-*",
+    "runs": 5,
+    "ablation": "none",
+    "threshold": 1,
+    "maxCostUsd": 8,
+    "concurrency": 4,
+    "allowTools": null,
+    "scaffold": true,
+    "command": "claude plugin eval . --case verify-trigger-* --runs 5 --model claude-haiku-5-5 --judge-model claude-sonnet-5-5 --ablation none --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 8 --output-dir .\\tmp\\eval-runs\\20261203T074419Z-haiku-5-5-verify-trigger- --report .\\tmp\\eval-runs\\20261203T074419Z-haiku-5-5-verify-trigger-\\report.html --concurrency 4"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.335",
+  "modelsObserved": [
+    "claude-haiku-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-03T07:48:20.377Z",
+  "wallSeconds": 241,
+  "costUsd": 0.23910520000000002,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "verify-trigger-direct-1": {
+      "case": "8d9d69fd8ab638ba",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "verify-trigger-near-miss-1": {
+      "case": "06ac8c990738c7c0",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "verify-trigger-near-miss-2": {
+      "case": "b376be68233fdc3e",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "verify-trigger-near-miss-3": {
+      "case": "dff52100fc6861a7",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "verify-trigger-near-miss-4": {
+      "case": "f1141cb9d5241ea6",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "verify-trigger-near-miss-5": {
+      "case": "2540c4834e0284fd",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "verify-trigger-near-miss-6": {
+      "case": "4406e140d2324ff8",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "verify-trigger-near-miss-7": {
+      "case": "6cb951da301802e5",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "verify-trigger-near-miss-8": {
+      "case": "6045170b1e6a2db8",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "verify-trigger-reworded-1": {
+      "case": "b868d20ee97a422f",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "verify-trigger-reworded-10": {
+      "case": "bdfa3cbbff152455",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "verify-trigger-reworded-2": {
+      "case": "358d4fd2f7ac5145",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "verify-trigger-reworded-3": {
+      "case": "2e8bb12a4e8badb8",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "verify-trigger-reworded-4": {
+      "case": "3c2263f0ad296d0f",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "verify-trigger-reworded-5": {
+      "case": "80a93797fe9d0506",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "verify-trigger-reworded-6": {
+      "case": "9144aa55fddfba5e",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "verify-trigger-reworded-7": {
+      "case": "642330fde85585f5",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "verify-trigger-reworded-8": {
+      "case": "426bc78b28c2b416",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "verify-trigger-reworded-9": {
+      "case": "3dfbad327ef5cd23",
+      "skill": "f293ec7ac40fbc26",
+      "listing": "08ef988bb6b87d6c"
+    }
+  }
+}

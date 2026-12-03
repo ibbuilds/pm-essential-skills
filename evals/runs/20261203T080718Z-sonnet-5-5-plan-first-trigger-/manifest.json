@@ -1,0 +1,174 @@
+{
+  "runId": "20261203T080718Z-sonnet-5-5-plan-first-trigger-",
+  "startedAt": "2026-12-03T08:07:18.667Z",
+  "claudeCode": "2.1.335 (Claude Code)",
+  "model": "claude-sonnet-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.1.0",
+    "path": ".",
+    "commit": "b88ef5bd5a560d2261374bb6ac8dd8dd344d5637",
+    "dirty": false
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "plan-first-trigger-*",
+    "runs": 2,
+    "ablation": "none",
+    "threshold": 1,
+    "maxCostUsd": 8,
+    "concurrency": 4,
+    "allowTools": null,
+    "scaffold": true,
+    "command": "claude plugin eval . --case plan-first-trigger-* --runs 2 --model claude-sonnet-5-5 --judge-model claude-sonnet-5-5 --ablation none --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 8 --output-dir .\\tmp\\eval-runs\\20261203T080718Z-sonnet-5-5-plan-first-trigger- --report .\\tmp\\eval-runs\\20261203T080718Z-sonnet-5-5-plan-first-trigger-\\report.html --concurrency 4"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.335",
+  "modelsObserved": [
+    "claude-sonnet-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-03T08:09:50.522Z",
+  "wallSeconds": 152,
+  "costUsd": 2.0311133000000003,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "plan-first-trigger-direct-2": {
+      "case": "a9f3dfd251471b7a",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-near-miss-1": {
+      "case": "7558f918e91a4a70",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-near-miss-10": {
+      "case": "1ab1349a66846df0",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-near-miss-11": {
+      "case": "ad7b3b34c49e543c",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-near-miss-12": {
+      "case": "abe53f580afa8a21",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-near-miss-2": {
+      "case": "4586a14e181ef0f2",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-near-miss-3": {
+      "case": "18fa0f34bc4cc8d9",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-near-miss-4": {
+      "case": "356daabdc5814fd0",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-near-miss-5": {
+      "case": "f2811165a3c49b86",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-near-miss-6": {
+      "case": "2e0949eb23a0d95c",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-near-miss-7": {
+      "case": "1e4f46da8e4ce14f",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-near-miss-8": {
+      "case": "cc4369e2bcbe25cc",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-near-miss-9": {
+      "case": "57802cd8fa5b5728",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-reworded-1": {
+      "case": "b50924e95b5ace69",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-reworded-10": {
+      "case": "e8bdb330fdd9aad5",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-reworded-11": {
+      "case": "429af33e7a5e864d",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-reworded-12": {
+      "case": "087624bd11e09347",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-reworded-13": {
+      "case": "a7ff979d716e0400",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-reworded-2": {
+      "case": "2a530cb4236ee3eb",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-reworded-3": {
+      "case": "970ac5cbdd0462ba",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-reworded-4": {
+      "case": "c50c0208b6c721fc",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-reworded-5": {
+      "case": "2dad73feb032fddd",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-reworded-6": {
+      "case": "63fa65ee25903845",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-reworded-7": {
+      "case": "80ee1dd998c52d6b",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-reworded-8": {
+      "case": "6009efa962f1821a",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "plan-first-trigger-reworded-9": {
+      "case": "cffaacb1ea7f268e",
+      "skill": "ed3040d4dff705c2",
+      "listing": "08ef988bb6b87d6c"
+    }
+  }
+}
