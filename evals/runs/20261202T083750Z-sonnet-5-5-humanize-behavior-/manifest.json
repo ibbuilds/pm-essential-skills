@@ -1,0 +1,54 @@
+{
+  "runId": "20261202T083750Z-sonnet-5-5-humanize-behavior-",
+  "startedAt": "2026-12-02T08:37:50.257Z",
+  "claudeCode": "2.1.334 (Claude Code)",
+  "model": "claude-sonnet-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.0.0",
+    "path": ".",
+    "commit": "eb5a4ae6fe5c4a301b81afce90d7b8c62dd18aa0",
+    "dirty": true
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "humanize-behavior-*",
+    "runs": 5,
+    "ablation": "with-without",
+    "threshold": 1,
+    "maxCostUsd": 8,
+    "concurrency": 4,
+    "allowTools": "Write,Edit,WebSearch,WebFetch",
+    "scaffold": true,
+    "command": "claude plugin eval . --case humanize-behavior-* --runs 5 --model claude-sonnet-5-5 --judge-model claude-sonnet-5-5 --ablation with-without --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 8 --output-dir .\\tmp\\eval-runs\\20261202T083750Z-sonnet-5-5-humanize-behavior- --report .\\tmp\\eval-runs\\20261202T083750Z-sonnet-5-5-humanize-behavior-\\report.html --concurrency 4 --allow-tools Write Edit WebSearch WebFetch"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.334",
+  "modelsObserved": [
+    "claude-sonnet-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-02T08:38:51.624Z",
+  "wallSeconds": 61,
+  "costUsd": 1.0082501,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "humanize-behavior-1": {
+      "case": "69dedb779364b037",
+      "skill": "5d5abec895a3375b",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "humanize-behavior-2": {
+      "case": "915cc88cbfc71c85",
+      "skill": "5d5abec895a3375b",
+      "listing": "9027ea5e7f7a06c4"
+    }
+  }
+}

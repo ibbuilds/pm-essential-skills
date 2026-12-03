@@ -1,0 +1,49 @@
+{
+  "runId": "20261202T091408Z-opus-5-5-never-again-trigger-near-miss-9",
+  "startedAt": "2026-12-02T09:14:08.790Z",
+  "claudeCode": "2.1.334 (Claude Code)",
+  "model": "claude-opus-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.0.0",
+    "path": ".",
+    "commit": "a971cdc8ab61381418da31ad1d28559f9e9f5a79",
+    "dirty": false
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "never-again-trigger-near-miss-9",
+    "runs": 2,
+    "ablation": "none",
+    "threshold": 1,
+    "maxCostUsd": 1,
+    "concurrency": 2,
+    "allowTools": null,
+    "scaffold": true,
+    "command": "claude plugin eval . --case never-again-trigger-near-miss-9 --runs 2 --model claude-opus-5-5 --judge-model claude-sonnet-5-5 --ablation none --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 1 --output-dir .\\tmp\\eval-runs\\20261202T091408Z-opus-5-5-never-again-trigger-near-miss-9 --report .\\tmp\\eval-runs\\20261202T091408Z-opus-5-5-never-again-trigger-near-miss-9\\report.html --concurrency 2"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.334",
+  "modelsObserved": [
+    "claude-opus-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-02T09:14:18.913Z",
+  "wallSeconds": 10,
+  "costUsd": 0.1272442,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "never-again-trigger-near-miss-9": {
+      "case": "4b9306f4d944c339",
+      "skill": "414fa937ddc9a7d2",
+      "listing": "9027ea5e7f7a06c4"
+    }
+  }
+}

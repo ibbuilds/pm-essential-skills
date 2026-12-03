@@ -1,0 +1,49 @@
+{
+  "runId": "20261203T055223Z-haiku-5-5-humanize-behavior-2",
+  "startedAt": "2026-12-03T05:52:23.858Z",
+  "claudeCode": "2.1.335 (Claude Code)",
+  "model": "claude-haiku-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.1.0",
+    "path": ".",
+    "commit": "a39ab2df75e0a2d7695f43d4872133c1b5e4afcf",
+    "dirty": false
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "humanize-behavior-2",
+    "runs": 5,
+    "ablation": "with-without",
+    "threshold": 1,
+    "maxCostUsd": 3,
+    "concurrency": 4,
+    "allowTools": "Write,Edit,WebSearch,WebFetch",
+    "scaffold": true,
+    "command": "claude plugin eval . --case humanize-behavior-2 --runs 5 --model claude-haiku-5-5 --judge-model claude-sonnet-5-5 --ablation with-without --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 3 --output-dir .\\tmp\\eval-runs\\20261203T055223Z-haiku-5-5-humanize-behavior-2 --report .\\tmp\\eval-runs\\20261203T055223Z-haiku-5-5-humanize-behavior-2\\report.html --concurrency 4 --allow-tools Write Edit WebSearch WebFetch"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.335",
+  "modelsObserved": [
+    "claude-haiku-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-03T05:52:54.411Z",
+  "wallSeconds": 30,
+  "costUsd": 0.16803558000000002,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "humanize-behavior-2": {
+      "case": "f603d13afb620280",
+      "skill": "5d5abec895a3375b",
+      "listing": "9027ea5e7f7a06c4"
+    }
+  }
+}

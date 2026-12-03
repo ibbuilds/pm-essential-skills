@@ -1,0 +1,59 @@
+{
+  "runId": "20261202T092222Z-opus-5-5-challenge-behavior-",
+  "startedAt": "2026-12-02T09:22:22.323Z",
+  "claudeCode": "2.1.334 (Claude Code)",
+  "model": "claude-opus-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.0.0",
+    "path": ".",
+    "commit": "a971cdc8ab61381418da31ad1d28559f9e9f5a79",
+    "dirty": false
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "challenge-behavior-*",
+    "runs": 3,
+    "ablation": "with-without",
+    "threshold": 1,
+    "maxCostUsd": 10,
+    "concurrency": 4,
+    "allowTools": "Write,Edit,WebSearch,WebFetch",
+    "scaffold": true,
+    "command": "claude plugin eval . --case challenge-behavior-* --runs 3 --model claude-opus-5-5 --judge-model claude-sonnet-5-5 --ablation with-without --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 10 --output-dir .\\tmp\\eval-runs\\20261202T092222Z-opus-5-5-challenge-behavior- --report .\\tmp\\eval-runs\\20261202T092222Z-opus-5-5-challenge-behavior-\\report.html --concurrency 4 --allow-tools Write Edit WebSearch WebFetch"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.334",
+  "modelsObserved": [
+    "claude-opus-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-02T09:24:16.541Z",
+  "wallSeconds": 114,
+  "costUsd": 1.8701218000000002,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "challenge-behavior-1": {
+      "case": "e49c9f6366cee58a",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "challenge-behavior-2": {
+      "case": "78a68d6835d74b68",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "challenge-behavior-3": {
+      "case": "e019ccf999acee40",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "9027ea5e7f7a06c4"
+    }
+  }
+}

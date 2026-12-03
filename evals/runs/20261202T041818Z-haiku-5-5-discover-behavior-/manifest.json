@@ -1,0 +1,59 @@
+{
+  "runId": "20261202T041818Z-haiku-5-5-discover-behavior-",
+  "startedAt": "2026-12-02T04:18:18.237Z",
+  "claudeCode": "2.1.334 (Claude Code)",
+  "model": "claude-haiku-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.0.0",
+    "path": ".",
+    "commit": "a34d207d42ccd3ccb24012f7003f2026d5fa284c",
+    "dirty": false
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "discover-behavior-*",
+    "runs": 5,
+    "ablation": "with-without",
+    "threshold": 1,
+    "maxCostUsd": 6,
+    "concurrency": 4,
+    "allowTools": "Write,Edit,WebSearch,WebFetch",
+    "scaffold": true,
+    "command": "claude plugin eval . --case discover-behavior-* --runs 5 --model claude-haiku-5-5 --judge-model claude-sonnet-5-5 --ablation with-without --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 6 --output-dir .\\tmp\\eval-runs\\20261202T041818Z-haiku-5-5-discover-behavior- --report .\\tmp\\eval-runs\\20261202T041818Z-haiku-5-5-discover-behavior-\\report.html --concurrency 4 --allow-tools Write Edit WebSearch WebFetch"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.334",
+  "modelsObserved": [
+    "claude-haiku-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-02T04:20:42.702Z",
+  "wallSeconds": 144,
+  "costUsd": 0.5678378599999998,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "discover-behavior-1": {
+      "case": "ded37411ffefc608",
+      "skill": "fb3c562358ffa991",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "discover-behavior-2": {
+      "case": "3e83cb7f034ce7db",
+      "skill": "fb3c562358ffa991",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "discover-behavior-3": {
+      "case": "f7270fca30555318",
+      "skill": "fb3c562358ffa991",
+      "listing": "9027ea5e7f7a06c4"
+    }
+  }
+}

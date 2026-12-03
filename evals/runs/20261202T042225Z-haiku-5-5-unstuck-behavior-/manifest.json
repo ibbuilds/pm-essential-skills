@@ -1,0 +1,54 @@
+{
+  "runId": "20261202T042225Z-haiku-5-5-unstuck-behavior-",
+  "startedAt": "2026-12-02T04:22:25.974Z",
+  "claudeCode": "2.1.334 (Claude Code)",
+  "model": "claude-haiku-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.0.0",
+    "path": ".",
+    "commit": "a34d207d42ccd3ccb24012f7003f2026d5fa284c",
+    "dirty": true
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "unstuck-behavior-*",
+    "runs": 5,
+    "ablation": "with-without",
+    "threshold": 1,
+    "maxCostUsd": 6,
+    "concurrency": 4,
+    "allowTools": "Write,Edit,WebSearch,WebFetch",
+    "scaffold": true,
+    "command": "claude plugin eval . --case unstuck-behavior-* --runs 5 --model claude-haiku-5-5 --judge-model claude-sonnet-5-5 --ablation with-without --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 6 --output-dir .\\tmp\\eval-runs\\20261202T042225Z-haiku-5-5-unstuck-behavior- --report .\\tmp\\eval-runs\\20261202T042225Z-haiku-5-5-unstuck-behavior-\\report.html --concurrency 4 --allow-tools Write Edit WebSearch WebFetch"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.334",
+  "modelsObserved": [
+    "claude-haiku-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-02T04:23:53.790Z",
+  "wallSeconds": 88,
+  "costUsd": 0.3313340600000001,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "unstuck-behavior-1": {
+      "case": "d9314f9ace7bc1f1",
+      "skill": "9ec5450ea0646300",
+      "listing": "9027ea5e7f7a06c4"
+    },
+    "unstuck-behavior-2": {
+      "case": "cb0417f03bf9936d",
+      "skill": "9ec5450ea0646300",
+      "listing": "9027ea5e7f7a06c4"
+    }
+  }
+}
