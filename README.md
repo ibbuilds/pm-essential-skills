@@ -4,13 +4,13 @@ A Claude Code plugin for the thinking that comes before and around the work: dec
 
 Each skill starts on its own when the situation fits, and you can call one by name, such as `/pm-essential-skills:challenge`. It works for any kind of work, not only code. It pairs with [SWE Essential Skills](https://github.com/ibbuilds/swe-essential-skills), which owns specs, technology choices and the software lifecycle.
 
-**Status:** 1.1.0. Evaluated on Claude Code 2.1.334 with Opus 5.5, Sonnet 5.5 and Haiku 5.5; every run records its versions, commit, configuration, tokens, latency and cost ([docs/EVALS.md](docs/EVALS.md)).
+**Status:** 1.1.0. Evaluated on Claude Code 2.1.334 and 2.1.335 with Opus 5.5, Sonnet 5.5 and Haiku 5.5; every run records its versions, commit, configuration, tokens, latency and cost ([docs/EVALS.md](docs/EVALS.md)).
 
 | Model | Skill fires when it should | Stays silent on near-misses | Behavior cases passed, with / without plugin |
 | --- | --- | --- | --- |
-| Opus 5.5 | 192 of 192 | 136 of 136 | 54 of 54 / 16 of 54 |
-| Sonnet 5.5 | 283 of 288 | 203 of 204 | 92 of 100 / 24 of 100 |
-| Haiku 5.5 | 431 of 480 | 339 of 340 | 74 of 99 / 25 of 97 |
+| Opus 5.5 | 192 of 192 | 136 of 136 | 63 of 63 / 25 of 63 |
+| Sonnet 5.5 | 283 of 288 | 203 of 204 | 97 of 105 / 29 of 105 |
+| Haiku 5.5 | 431 of 480 | 339 of 340 | 79 of 104 / 30 of 102 |
 
 On a blind set of 56 prompts written by a model that never saw the skill descriptions, skills fired on 147 of 160 Haiku runs, 95 of 96 Sonnet runs and 64 of 64 Opus runs, with no false positives. Haiku still misses some terse reworded prompts, mostly for `unstuck` and `plan-first`. Full tables: [evals/RESULTS.md](evals/RESULTS.md).
 

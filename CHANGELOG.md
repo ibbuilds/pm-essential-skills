@@ -8,7 +8,7 @@ Skills now fire reliably on Haiku 5.5, and every eval result is reproducible. Me
 
 - Every description now says "Call it before replying, instead of answering directly, when", and names the situation before the example phrases. No trigger phrases were added and nothing is enforced at runtime. On Haiku 5.5, unseen prompts that should fire a skill went from 22% to 79%, and a blind set written by a model that never saw the descriptions went from 49% to 92%. Near-misses stayed silent (339 of 340). Sonnet 5.5 and Opus 5.5 did not regress.
 - Root cause, established by controlled variants: the 1.0 descriptions listed what users say but never told the model that the skill replaces a direct answer, so Haiku answered short requests itself. The listing was not truncated, Haiku can route to skills (an all-caps "MUST be called FIRST" variant fired 85% of the time), and a rewrite that described what each skill produces did not help.
-- The four skills that showed no gain on Haiku in 1.0 (`discover`, `pause`, `unstuck`, `humanize`) now beat the no-plugin baseline there by 70 to 90 points. In 1.0 they mostly did not fire, and the eval runs never granted the web and edit tools some cases need.
+- The four skills that showed no gain on Haiku in 1.0 (`discover`, `pause`, `unstuck`, `humanize`) now beat the no-plugin baseline there by 40 to 90 points. In 1.0 they mostly did not fire, and the eval runs never granted the web and edit tools some cases need.
 
 ### Evaluation
 
