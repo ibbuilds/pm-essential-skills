@@ -53,6 +53,24 @@ test("stale runs and runs against other plugin copies are not counted", () => {
   assert.equal(meta.stale, 1);
 });
 
+test("behavior runs carry over from a listing whose only change was another skill's description", () => {
+  const current = () => fp;
+  const old = { ...fp, listing: "l0" };
+  const carry = [{ from: "l0", to: "l1", changed: ["y"], note: "only y's description changed" }];
+  const recs = loaded([run("x-behavior-1", "with", true), run("y-behavior-1", "with", true), run("x-trigger-direct-1", "with", true)], ".", {
+    "x-behavior-1": old,
+    "y-behavior-1": old,
+    "x-trigger-direct-1": old,
+  });
+  const { cells, meta } = pool([recs], current, carry);
+  assert.deepEqual(cells.get("x-behavior-1\u0000claude-haiku-5-5")?.with, { k: 1, n: 1 });
+  assert.equal(cells.has("y-behavior-1\u0000claude-haiku-5-5"), false);
+  assert.equal(cells.has("x-trigger-direct-1\u0000claude-haiku-5-5"), false);
+  assert.equal(meta.carried, 1);
+  assert.equal(meta.stale, 2);
+  assert.match(markdown({ cells, meta }), /1 behavior run carried over/);
+});
+
 test("a cut-off run without a passing grader fails, and the report names versions", () => {
   const p = pool([loaded([run("x-trigger-direct-1", "with", true, ["pm-essential-skills:x"], "Reached maximum number of turns (4)")])], () => fp);
   assert.deepEqual(p.cells.get("x-trigger-direct-1\u0000claude-haiku-5-5")?.with, { k: 0, n: 1 });
