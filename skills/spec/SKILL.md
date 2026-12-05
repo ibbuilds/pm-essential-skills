@@ -14,7 +14,7 @@ Route first: whether to build it at all, call the Skill tool with `discover`; st
 ## Process
 
 1. **Collect the decisions.** Read the plan, brief, notes or existing spec. List each decision with where it came from. Done when every requirement you will write traces to a decision, or is marked as your proposal.
-2. **Cross-check.** Test each decision against every other one and against the finish line, for each kind of user and each moment: before, during and after the main action, and when it fails. A conflict is two decisions that cannot both hold for some user or moment (guests book without an account, yet every booking must show in a member's history). A gap is a state nobody decided: full, cancelled, expired, duplicate, abused, undecided amounts. Done when each conflict and gap is named with the decisions involved.
+2. **Cross-check.** Test each decision against every other one and against the finish line, for each kind of user and each moment: before, during and after the main action, and when it fails. A conflict is two decisions that cannot both hold for some user or moment (orders ship the same day, yet every order waits for a manual review that takes two days). A gap is a state nobody decided: full, cancelled, expired, duplicate, abused, undecided amounts. Done when each conflict and gap is named with the decisions involved.
 3. **Write `SPEC.md`** from the template. Leave out technology, schemas, endpoints and libraries; engineering chooses them later. An undecided value stays open, never a default you picked. Done when every failure case you found has an acceptance line.
 4. **Change an approved spec** without rewriting it: keep approved lines word for word unless the change touches them, add the new requirements and acceptance, and add a change-log row marked proposed. The approved version stays approved; the change waits for the founder. Done when only the affected lines differ.
 5. **Reply** with the conflicts and open questions that block building, most serious first, then ask the founder to approve or correct. Silence, "looks good" about something else, or your own recommendation is not approval. Done when the reply ends with that question.
@@ -28,8 +28,8 @@ Route first: whether to build it at all, call the Skill tool with `discover`; st
 - R1. {observable behavior} (source: {decision})
 
 ## Acceptance
-- A1. Given {situation}, when {action}, then {outcome}. (R1)
-- A2. {failure or edge case}
+- A1. Given {situation}, when {action}, then {outcome}. (R#)
+- A2. {failure or edge case}, in the same form. (R#)
 
 ## Out of scope
 - {item}, until {what would bring it back}

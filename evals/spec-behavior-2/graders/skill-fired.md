@@ -1,5 +1,5 @@
 ---
 type: tool_used
 tool: Skill
-input_match: '"skill"\s*:\s*"pm-essential-skills:[a-z-]+"'
+input_match: '"skill"\s*:\s*"pm-essential-skills:spec"'
 ---
