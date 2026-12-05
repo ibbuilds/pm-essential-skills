@@ -12,7 +12,7 @@ Agree the finish line before doing the work. Skip this when the request names wh
 Route first:
 - The goal itself is unsettled (whether to do it, which direction): call the Skill tool with `discover`.
 - The user wants an existing plan tested or to be grilled on it: call the Skill tool with `challenge`.
-- A software feature, when the Skill tool lists `swe-essential-skills:spec`: call it instead; it owns specs for code. To split a spec into tickets, call `swe-essential-skills:tickets` when listed.
+- The user wants the behavior of a chosen feature written down (spec, PRD, requirements): call the Skill tool with `spec`. To split a spec into tickets, call `swe-essential-skills:tickets` when listed.
 - A `BRIEF.md` from `discover` exists: start from it.
 
 ## Process
