@@ -2,7 +2,7 @@
 
 A Claude Code plugin for the thinking that comes before and around the work: deciding what is worth doing, testing ideas and plans before you commit, checking facts before they go into a deliverable, planning to a clear finish line, and keeping long work on track.
 
-Each skill starts on its own when the situation fits, and you can call one by name, such as `/pm-essential-skills:challenge`. It works for any kind of work, not only code. It pairs with [SWE Essential Skills](https://github.com/ibbuilds/swe-essential-skills), which owns technology choices, architecture and the software lifecycle; each pack works alone.
+Each skill starts on its own when the situation fits, and you can call one by name, such as `/pm-essential-skills:challenge`. It works for any kind of work, not only code. It is standalone: no skill calls or needs another plugin.
 
 **Status:** 1.1.0. Evaluated on Claude Code 2.1.334 and 2.1.335 with Opus 5.5, Sonnet 5.5 and Haiku 5.5; every run records its versions, commit, configuration, tokens, latency and cost ([docs/EVALS.md](docs/EVALS.md)).
 
@@ -51,7 +51,7 @@ The skills need nothing else. The handoff hook needs [Node.js](https://nodejs.or
 ### spec: write down what it does
 
 - **Starts when:** you've decided what to build or change and want its behavior written down: "write the spec", "turn the approved plan into requirements", "acceptance criteria for the export", "add a waitlist to the spec".
-- **You get:** `SPEC.md` with requirements traced to your decisions, acceptance cases including the failure cases, what's out of scope, and open questions. Decisions that contradict each other and values you haven't set yet are raised as questions with a recommended answer, never settled for you. A change to an approved spec keeps the approved lines and waits for your yes. No technology choices; those go to SWE `architecture` after you approve.
+- **You get:** `SPEC.md` with requirements traced to your decisions, acceptance cases including the failure cases, what's out of scope, and open questions. Decisions that contradict each other and values you haven't set yet are raised as questions with a recommended answer, never settled for you. A change to an approved spec keeps the approved lines and waits for your yes. No technology choices; those are engineering work for after you approve.
 
 ## During the work
 
@@ -60,15 +60,9 @@ The skills need nothing else. The handoff hook needs [Node.js](https://nodejs.or
 - **never-again:** when you correct the same thing twice ("I already told you, we use pnpm") or ask for a retro, Claude does the task, then offers the cheapest fix that would have caught it (a hook or check before a line in `CLAUDE.md`) and applies it only after a yes.
 - **humanize:** emails, posts and letters you send as your own, without the habits that give AI text away, in your tone and with `[placeholders]` instead of invented details.
 
-## Works with
+## Boundaries
 
-| You ask | Handled by |
-| --- | --- |
-| Technology, architecture or data design: "Postgres or MySQL?" | SWE `architecture` (`spec` hands over after you approve the spec) |
-| Splitting an approved spec into tickets | SWE `tickets` |
-| A code bug that needs a reproduction | SWE `diagnose`, called by `unstuck` |
-
-[docs/RUNTIME.md](docs/RUNTIME.md) lists every boundary, what was removed and why, and the Claude Code built-ins this pack leaves alone.
+Technology and architecture choices, code changes and code review are not part of this pack; Claude Code handles them itself. [docs/RUNTIME.md](docs/RUNTIME.md) lists which skill owns what, what was removed and why, and the Claude Code built-ins this pack leaves alone.
 
 ## Left out on purpose
 

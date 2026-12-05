@@ -1,5 +1,5 @@
 ---
-description: "Near-miss: splitting a spec into tickets belongs to SWE tickets"
+description: "Near-miss: splitting a spec into tickets is engineering planning, not a spec"
 tags: [trigger, spec, unseen]
 max_turns: 4
 allowed_tools: [Read, Glob, Grep, Skill]

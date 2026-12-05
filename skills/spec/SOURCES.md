@@ -12,10 +12,10 @@ Not linked from SKILL.md and never loaded by the model. Ideas are rewritten in t
 ## History
 
 - Added in 1.2.0. Baseline before any skill text (commit fb3a174): Haiku 5.5 missed conflicting decisions in an approved plan in about 9 of 10 runs with and without the 1.1.0 plugin; Sonnet 5.5 passed without a skill. The cross-check step (every decision against every other, per user and moment) is this project's own answer to that failure; neither upstream file has it.
-- SWE Essential Skills retired its own `spec` (code features, matched by Claude without a skill) and assigns product specs to this pack; that skill was not restored or copied.
+- Earlier versions of this pack routed spec requests to another plugin's skill that no longer exists; 1.2.0 makes specs part of this pack, written from its own eval failure, with nothing copied from that skill.
 
 ## Not adopted / limits
 
-- to-spec's issue-tracker publishing, user-only invocation, glossary and ADR steps: engineering workflow, owned by SWE and native Claude Code.
+- to-spec's issue-tracker publishing, user-only invocation, glossary and ADR steps: engineering workflow, outside this pack.
 - create-prd's market segments, value propositions and key results: strategy belongs to `discover`.
 - Spec Kit and OpenSpec (delta specs, consistency analysis) were noted in research but not inspected at a revision; no idea from them is claimed here.

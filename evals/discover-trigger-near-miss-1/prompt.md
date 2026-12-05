@@ -1,5 +1,5 @@
 ---
-description: "Near-miss: technology choice belongs to SWE architecture"
+description: "Near-miss: technology choice is engineering work"
 tags: [trigger, discover]
 max_turns: 4
 allowed_tools: [Read, Glob, Grep, Skill]

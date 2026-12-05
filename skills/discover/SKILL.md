@@ -9,7 +9,7 @@ metadata:
 
 Turn an unsettled idea, goal or choice into a direction the user can commit to. Widen options before narrowing; the user decides.
 
-When the direction is chosen and only what it should do is open, call the Skill tool with `spec`; for a technology choice, `swe-essential-skills:architecture` when listed. Milestones belong to `plan-first`. For customer interview questions, follow [INTERVIEWS.md](INTERVIEWS.md) instead.
+When the direction is chosen and only what it should do is open, call the Skill tool with `spec`. A technology choice is engineering work, not discovery. Milestones belong to `plan-first`. For customer interview questions, follow [INTERVIEWS.md](INTERVIEWS.md) instead.
 
 ## Process
 

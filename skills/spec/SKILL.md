@@ -9,9 +9,7 @@ metadata:
 
 A spec says what the product does for the people who use it, in the founder's words, so it can be built and checked without guessing. The founder decides the product. You write down their decisions and surface what they have not decided; you never settle it for them.
 
-Route first:
-- Whether to build it at all: call the Skill tool with `discover`. Steps and milestones: `plan-first`. Testing a finished spec: `challenge`.
-- Technology, architecture, data model or API: when the Skill tool lists `swe-essential-skills:architecture`, call it after the spec is approved. To split an approved spec into tickets, `swe-essential-skills:tickets` when listed.
+Route first: whether to build it at all, call the Skill tool with `discover`; steps and milestones, `plan-first`; testing a finished spec, `challenge`. Technology, architecture, data model and API design come after the spec is approved, as separate engineering work.
 
 ## Process
 
