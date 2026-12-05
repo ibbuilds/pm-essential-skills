@@ -21,9 +21,9 @@ PM Essential Skills teaches Claude ways of working. It ships one hook, and only 
 | Situation | Owner |
 | --- | --- |
 | Unsettled idea, goal or decision, including whether an app or feature is worth building (business, product, career, money, strategy) | `discover` |
-| Technology choice ("Postgres or MySQL?", "which queue?") | `swe-essential-skills:decide` |
-| Details of a software feature the user has chosen to build, spec or PRD | `swe-essential-skills:spec` (`discover` and `plan-first` hand over when it is installed) |
 | Settled goal that needs steps and a finish line | `plan-first` |
+| What a chosen feature or product does, written down: spec, PRD, requirements, acceptance criteria, or a change to an agreed spec | `spec` |
+| Technology, architecture, data model or API design ("Postgres or MySQL?", "which queue?") | `swe-essential-skills:architecture` (`spec` and `discover` hand over when it is installed) |
 | Splitting a spec into tickets | `swe-essential-skills:tickets` |
 | Testing an idea, plan, decision, conclusion or draft; "grill me" | `challenge` |
 | Checking facts, statistics, quotes or the user's research | `verify` |
@@ -31,9 +31,9 @@ PM Essential Skills teaches Claude ways of working. It ships one hook, and only 
 | Code or config change is finished | `swe-essential-skills:done` |
 | Handoffs, repeated corrections, writing that sounds human | `pause`, `never-again`, `humanize` |
 
-Every hand-off to the other pack is conditional ("when the Skill tool lists ..."), so both packs work alone. Two lines on the SWE side are out of date: its `spec` description claims "help me figure out what to build", which is `discover`'s job, and sends plan stress-tests to `pm-essential-skills:plan-first` instead of `pm-essential-skills:challenge`.
+Every hand-off to the other pack is conditional ("when the Skill tool lists ..."), so both packs work alone. Checked against SWE Essential Skills 2.0.0 (ad5dde3): its `spec` and `decide` skills no longer exist (`architecture` absorbed `decide`; `spec` was removed after Claude did as well without it on Opus and Haiku in SWE's code-feature cases), and its README assigns specs, product discovery and strategy to this pack. Product specs live here because Haiku, without a skill, missed conflicting decisions in an approved plan ([EVALS.md](EVALS.md#spec-in-120)); the spec stays functional, and technology choices remain with SWE.
 
-Phrases this pack leaves to others to avoid double triggers: "verify it" and "make sure it works" (SWE `done`), "what went wrong in prod" (SWE `incident`), "from now on, always" (Claude Code settings and auto memory), code review (`/code-review`).
+Phrases this pack leaves to others to avoid double triggers: "verify it" and "make sure it works" (SWE `done`), "what went wrong in prod" (SWE `operations`), "from now on, always" (Claude Code settings and auto memory), code review (`/code-review`).
 
 ## Built-ins this pack leaves alone
 

@@ -2,7 +2,7 @@
 
 A Claude Code plugin for the thinking that comes before and around the work: deciding what is worth doing, testing ideas and plans before you commit, checking facts before they go into a deliverable, planning to a clear finish line, and keeping long work on track.
 
-Each skill starts on its own when the situation fits, and you can call one by name, such as `/pm-essential-skills:challenge`. It works for any kind of work, not only code. It pairs with [SWE Essential Skills](https://github.com/ibbuilds/swe-essential-skills), which owns specs, technology choices and the software lifecycle.
+Each skill starts on its own when the situation fits, and you can call one by name, such as `/pm-essential-skills:challenge`. It works for any kind of work, not only code. It pairs with [SWE Essential Skills](https://github.com/ibbuilds/swe-essential-skills), which owns technology choices, architecture and the software lifecycle; each pack works alone.
 
 **Status:** 1.1.0. Evaluated on Claude Code 2.1.334 and 2.1.335 with Opus 5.5, Sonnet 5.5 and Haiku 5.5; every run records its versions, commit, configuration, tokens, latency and cost ([docs/EVALS.md](docs/EVALS.md)).
 
@@ -48,6 +48,11 @@ The skills need nothing else. The handoff hook needs [Node.js](https://nodejs.or
 - **Starts when:** you ask for something that takes several steps without a plan: "help me organize the fundraiser", "break this down", "where do I start".
 - **You get:** a few questions that matter, each with a recommended answer, then a plan with a checkable finish line, milestones with "done when" conditions, the first action and the biggest risk. Nothing starts until you say go. Saved to `PLAN.md` for multi-session work.
 
+### spec: write down what it does
+
+- **Starts when:** you've decided what to build or change and want its behavior written down: "write the spec", "turn the approved plan into requirements", "acceptance criteria for the export", "add a waitlist to the spec".
+- **You get:** `SPEC.md` with requirements traced to your decisions, acceptance cases including the failure cases, what's out of scope, and open questions. Decisions that contradict each other and values you haven't set yet are raised as questions with a recommended answer, never settled for you. A change to an approved spec keeps the approved lines and waits for your yes. No technology choices; those go to SWE `architecture` after you approve.
+
 ## During the work
 
 - **unstuck:** after two failed fixes ("still broken", "same error"), Claude stops patching, lists what each attempt ruled out, names the possible causes and runs the one check that tells them apart. Works for code, spreadsheets, bounced emails or broken exports.
@@ -59,8 +64,8 @@ The skills need nothing else. The handoff hook needs [Node.js](https://nodejs.or
 
 | You ask | Handled by |
 | --- | --- |
-| Technology choice: "Postgres or MySQL?" | SWE `decide` |
-| Details of a software feature you've decided to build, or a PRD | SWE `spec` (this pack hands over when it's installed; whether to build it stays with `discover`) |
+| Technology, architecture or data design: "Postgres or MySQL?" | SWE `architecture` (`spec` hands over after you approve the spec) |
+| Splitting an approved spec into tickets | SWE `tickets` |
 | A code bug that needs a reproduction | SWE `diagnose`, called by `unstuck` |
 
 [docs/RUNTIME.md](docs/RUNTIME.md) lists every boundary, what was removed and why, and the Claude Code built-ins this pack leaves alone.
@@ -81,9 +86,27 @@ npm run lint
 npm run validate
 ```
 
-The skill standard is in [.claude/CLAUDE.md](.claude/CLAUDE.md), and eval cases are in [evals/](evals). `npm run eval:run -- --case '<glob>' --model <id>` runs cases and records versions, commit, configuration, tokens, latency and cost under `evals/runs/`; `npm run eval:summary` turns current records into [evals/RESULTS.md](evals/RESULTS.md). The method, sample sizes and activation findings are in [docs/EVALS.md](docs/EVALS.md).
+The skill standard is in [.claude/CLAUDE.md](.claude/CLAUDE.md), and eval cases are in [evals/](evals). `npm run eval:run -- --case '<glob>' --model <id>` runs cases and records versions, commit, configuration, tokens, latency and cost under `evals/runs/`; `npm run eval:summary` turns current records into [evals/RESULTS.md](evals/RESULTS.md). The method, sample sizes and activation findings are in [docs/EVALS.md](docs/EVALS.md). Reviewing the skills against their upstream sources and new models follows [docs/MAINTENANCE.md](docs/MAINTENANCE.md).
 
 ## Credits
+
+### Sources by skill
+
+Main upstream files each skill drew on, at the revision last inspected (5 December 2026). Each skill's `SOURCES.md` has every source, its license, what it contributed and what could not be traced; [docs/MAINTENANCE.md](docs/MAINTENANCE.md) is the review procedure.
+
+| Skill | Main sources | Record |
+| --- | --- | --- |
+| `discover` | [mattpocock grilling](https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/productivity/grilling/SKILL.md), [compound-engineering product-pressure-test](https://github.com/EveryInc/compound-engineering-plugin/blob/fc5b828b43fbed47dc05e07dd9d1967b0b1bce13/skills/ce-brainstorm/references/product-pressure-test.md), [productskills user-interview](https://github.com/assimovt/productskills/blob/66f9cee5868d6daf9cf106b4a74090428d6fa83e/skills/user-interview/SKILL.md), The Mom Test | [SOURCES.md](skills/discover/SOURCES.md) |
+| `challenge` | [pm-skills strategy-red-team](https://github.com/phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-execution/skills/strategy-red-team/SKILL.md), [mattpocock grilling](https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/productivity/grilling/SKILL.md), [BMAD advanced-elicitation](https://github.com/bmad-code-org/BMAD-METHOD/blob/c978bf8542c3f13f734dc70356266d40514c3a94/skills/core-tools/bmad-advanced-elicitation/SKILL.md) | [SOURCES.md](skills/challenge/SOURCES.md) |
+| `verify` | [claude-skills-journalism fact-check-workflow](https://github.com/jamditis/claude-skills-journalism/blob/dc20f2fcce314195ff3bf6b5057f36153df293eb/journalism-core/skills/fact-check-workflow/SKILL.md), SAFE | [SOURCES.md](skills/verify/SOURCES.md) |
+| `plan-first` | [superpowers writing-plans](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-plans/SKILL.md), [mattpocock grilling](https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/productivity/grilling/SKILL.md) | [SOURCES.md](skills/plan-first/SOURCES.md) |
+| `spec` | [mattpocock to-spec](https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/engineering/to-spec/SKILL.md), [pm-skills create-prd](https://github.com/phuryn/pm-skills/blob/9af7bfd0bc47fdad43c2eaa7a43cd13918e7aaef/pm-execution/skills/create-prd/SKILL.md); the decision cross-check is our own, from a failing baseline | [SOURCES.md](skills/spec/SOURCES.md) |
+| `unstuck` | [superpowers systematic-debugging](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/systematic-debugging/SKILL.md) | [SOURCES.md](skills/unstuck/SOURCES.md) |
+| `pause` | [mattpocock handoff](https://github.com/mattpocock/skills/blob/f72828b1963140a33111a18bb3c4c64ebac305bc/skills/productivity/handoff/SKILL.md), [compound-engineering ce-handoff](https://github.com/EveryInc/compound-engineering-plugin/blob/fc5b828b43fbed47dc05e07dd9d1967b0b1bce13/skills/ce-handoff/SKILL.md) | [SOURCES.md](skills/pause/SOURCES.md) |
+| `never-again` | [pstack correct](https://github.com/cursor/plugins/blob/a19705b938adff9da71d626b13e8c7901370f8ef/pstack/skills/correct/SKILL.md), [superpowers writing-skills](https://github.com/obra/superpowers/blob/22f0b463e7a5e579904dd6211a520321035526f7/skills/writing-skills/SKILL.md) | [SOURCES.md](skills/never-again/SOURCES.md) |
+| `humanize` | [blader/humanizer](https://github.com/blader/humanizer/blob/a32f24407364c74c812b43c15926d638bee1e072/SKILL.md), [pstack unslop](https://github.com/cursor/plugins/blob/a19705b938adff9da71d626b13e8c7901370f8ef/pstack/skills/unslop/SKILL.md), [knowledge-work slop test](https://github.com/anthropics/knowledge-work-plugins/blob/93a4bd1e3f6d2fcdb8a826e036fe4a2c2fa006c6/small-business/skills/outreach-composer/reference/slop_test.md) | [SOURCES.md](skills/humanize/SOURCES.md) |
+
+### All credits
 
 Ideas adapted from these sources, with the text rewritten:
 
@@ -95,7 +118,8 @@ Ideas adapted from these sources, with the text rewritten:
 - [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD) (MIT) and [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT): cold-reader critique, claim ledgers with independent sources.
 - [HumanLayer](https://github.com/humanlayer/humanlayer) (Apache-2.0): handoffs with dead ends, re-verifying state on resume.
 - [Paweł Huryn's pm-skills](https://github.com/phuryn/pm-skills) (MIT): red-team issues framed as "fails if", ranked by how cheaply they can be tested.
-- [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) (Apache-2.0), [jamditis/claude-skills-journalism](https://github.com/jamditis/claude-skills-journalism) (MIT) and [Dean Peters' Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills) (ideas only): the slop test, disconfirmation searches, intent versus commitment.
+- [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) (Apache-2.0), [jamditis/claude-skills-journalism](https://github.com/jamditis/claude-skills-journalism) (MIT) and [Dean Peters' Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills) (CC BY-NC-SA 4.0, ideas only, no text): the slop test, disconfirmation searches, intent versus commitment.
+- [Matt Pocock's to-spec](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-spec) and [Paweł Huryn's create-prd](https://github.com/phuryn/pm-skills/tree/main/pm-execution/skills/create-prd) (MIT): a spec records decisions already made, and unknowns stay marked as open.
 - [The Mom Test](https://www.momtestbook.com/) by Rob Fitzpatrick and [assimovt/productskills](https://github.com/assimovt/productskills) (MIT): interview questions about past specifics, commitment over compliments.
 - [dietrichgebert/ponytail](https://github.com/dietrichgebert/ponytail) (MIT): paired with/without benchmarks that measure correctness alongside the target.
 - Research: [Anthropic, Demystifying evals for AI agents](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents); UK AISI on question reframing against sycophancy ([arXiv 2602.23971](https://arxiv.org/abs/2602.23971)); [SAFE long-form factuality](https://arxiv.org/abs/2403.18802); [Chroma, Context Rot](https://www.trychroma.com/research/context-rot).
