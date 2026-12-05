@@ -4,15 +4,15 @@ A Claude Code plugin for the thinking that comes before and around the work: dec
 
 Each skill starts on its own when the situation fits, and you can call one by name, such as `/pm-essential-skills:challenge`. It works for any kind of work, not only code. It is standalone: no skill calls or needs another plugin.
 
-**Status:** 1.1.0. Evaluated on Claude Code 2.1.334 and 2.1.335 with Opus 5.5, Sonnet 5.5 and Haiku 5.5; every run records its versions, commit, configuration, tokens, latency and cost ([docs/EVALS.md](docs/EVALS.md)).
+**Status:** 1.2.0 (unreleased). Evaluated on Claude Code 2.1.334 to 2.1.337 with Opus 5.5, Sonnet 5.5 and Haiku 5.5; every run records its versions, commit, configuration, tokens, latency and cost ([docs/EVALS.md](docs/EVALS.md)).
 
 | Model | Skill fires when it should | Stays silent on near-misses | Behavior cases passed, with / without plugin |
 | --- | --- | --- | --- |
-| Opus 5.5 | 96 of 96 | 68 of 68 | 63 of 66 / 28 of 66 |
-| Sonnet 5.5 | 190 of 192 | 135 of 136 | 103 of 110 / 33 of 110 |
-| Haiku 5.5 | 432 of 480 | 337 of 339 | 85 of 109 / 36 of 107 |
+| Opus 5.5 | 106 of 106 | 78 of 78 | 72 of 75 / 32 of 75 |
+| Sonnet 5.5 | 211 of 212 | 156 of 156 | 116 of 125 / 45 of 125 |
+| Haiku 5.5 | 511 of 580 | 440 of 440 | 114 of 154 / 50 of 152 |
 
-On a blind set of 56 prompts written by a model that never saw the skill descriptions, skills fired on 146 of 160 Haiku runs, 63 of 64 Sonnet runs and 32 of 32 Opus runs, with no false positives. Haiku still misses some terse reworded prompts, mostly for `unstuck`, and still builds "build me a booking system" requests without planning first. Full tables: [evals/RESULTS.md](evals/RESULTS.md).
+On a blind set of 64 prompts written by a model that never saw the skill descriptions, skills fired on 176 of 200 Haiku runs, 72 of 72 Sonnet runs and 36 of 36 Opus runs, with no false positives. Haiku still misses some terse reworded prompts, mostly for `unstuck`, and still builds "build me a booking system" requests without planning first. Full tables: [evals/RESULTS.md](evals/RESULTS.md).
 
 ## Install
 

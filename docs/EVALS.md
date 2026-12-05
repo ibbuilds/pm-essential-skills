@@ -89,6 +89,24 @@ Not yet significant on Haiku: `never-again`, `plan-first` and `verify` (exact de
 - `never-again`: the skill fires on Haiku, but in most runs Haiku offers a `CLAUDE.md` line and a hook as two options instead of the one fix the skill asks for; the judge, checked by hand, is right to fail those. The replies are still usable, so neither the skill nor the grader was changed.
 - `verify`: models already pass most verify cases without the plugin (well-known claims they can check from memory or the web). `verify-behavior-4` was written to be harder: a draft summary misstates four figures from a report in the folder, and the user only asks to tighten it. Every model caught all four with and without the plugin (Haiku and Sonnet 5 of 5 runs per arm, Opus 3 of 3), citing the report. With the source at hand, models already cross-check; no realistic case found so far separates the arms, so none is claimed.
 
+## spec in 1.2.0
+
+`spec` was built eval-first. The behavior cases were written and committed (fb3a174) before any skill text, then run on the release (1.1.0) and without the plugin:
+
+- `spec-behavior-1`: an approved plan whose decisions conflict (drop-in guests book without an account, yet every booking must show in a member's history) and whose late fee is undecided.
+- `spec-behavior-2`: a change to an approved spec (a waitlist); the approved lines must survive and the change must wait for the founder.
+- `spec-behavior-3`: held out, written at the same time and never used to tune: another domain, another kind of conflict (when a referral counts vs when the reward is paid), an undecided cap.
+
+Baseline: Sonnet passed the first two cases without any skill on 11 of 12 runs, so a spec skill earns its place only where the baseline fails. Haiku missed the conflicting decisions on 9 of 10 runs, with and without 1.1.0 (no 1.1.0 skill fired on these prompts). The skill therefore adds one step Claude skips: cross-checking every decision against every other one, per user and per moment, and keeping conflicts and undecided values as open questions for the founder.
+
+Results with the skill, after the standalone change and the review fixes (the cross-check example no longer matches a test fixture): Haiku passed 15/15 vs 6/15 without the plugin, Sonnet 15/15 vs 10/15, Opus 9/9 vs 5/9; every delta's interval excludes zero, and the held-out case passed on every run with the skill. `spec` fired in every behavior run.
+
+Trigger cases for `spec` follow the 1.1 method: 12 unseen cases written before the description, and 8 blind prompts written by a separate model that never saw the descriptions, opened only after the description was frozen. On Haiku (10 runs per case), positives fired on 88/100 runs and every near-miss stayed silent (100/100); one blind prompt, an "agreed description" of an expense-approval change that never says spec, fired rarely and is reported, not tuned. Sonnet and Opus fired on every positive and stayed silent on every near-miss.
+
+## Standalone since 1.2.0
+
+The pack no longer calls skills of any other plugin. `discover`, `plan-first`, `unstuck` and the docs routed to skills of another suite, some of which no longer existed. `unstuck` now builds the failing reproduction for a code bug itself instead of handing it over. Every trigger case was rerun on the new listing, and the behavior cases of the four changed skills were rerun on every model. Results against the 1.1.0 release (with plugin vs without): `unstuck` held on every model (Haiku 9/10, Opus 6/6, Sonnet 7/10, the same as 1.1.0); `discover` Haiku 20/30 vs 4/30 (1.1.0: 11/15 vs 0/15), within the interval; `plan-first` on Haiku is still not significant (13/30 vs 6/30; 1.1.0: 7/15 vs 3/15), for the booking-system reason above. Trigger rates for every other skill match the release, and no near-miss fired on any model.
+
 ## Pitfalls found while building this
 
 - An LLM judge sees only the final reply. A grader that refers to the prompt ("shorter than the original") cannot be checked and produces split votes; state the fact in the grader instead (humanize-behavior-2 now says "under 92 words").
@@ -97,3 +115,4 @@ Not yet significant on Haiku: `never-again`, `plan-first` and `verify` (exact de
 - When the recorder process is killed, the eval keeps running and still writes `aggregate-result.json`; `eval-run --harvest <dir>` records it without rerunning.
 - Grant every tool a behavior case needs (`--allow-tools Write,Edit,WebSearch,WebFetch`); the 1.0 runs granted only Write, so web research and edits were never possible in verify, discover and unstuck cases.
 - Running the repo's own tests during an eval can create and delete folders under the plugin while the eval lists it; run tests between evals.
+- Every run is fingerprinted against the skill files when its job ends. Editing a skill while a job for it is running would label old-body runs as current, so edit skills only between that skill's jobs. A skill's `SOURCES.md` is left out of the fingerprint: the model never loads it.

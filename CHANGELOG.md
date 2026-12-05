@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.2.0 (unreleased)
+
+A product spec skill, and a standalone pack. Method and evidence: [docs/EVALS.md](docs/EVALS.md#spec-in-120); numbers: [evals/RESULTS.md](evals/RESULTS.md).
+
+### Breaking
+
+- No skill calls another plugin any more. `discover`, `plan-first` and `unstuck` no longer hand over to skills of another suite (some of which no longer existed); `unstuck` builds the failing reproduction for a code bug itself. Technology and architecture choices are left to Claude Code.
+
+### Added
+
+- `spec`: writes `SPEC.md` from decisions already made, cross-checks every decision against every other one, keeps conflicts and undecided values as open questions, and changes an approved spec only after an explicit yes. Built eval-first: three behavior cases (one held out) and 20 trigger cases (12 unseen, 8 blind) were committed before the skill. With the skill: Haiku 15/15 vs 6/15 without the plugin, Sonnet 15/15 vs 10/15, Opus 9/9 vs 5/9; triggers fired on 88% of Haiku positives and 100% on Sonnet and Opus, with every near-miss silent.
+- Provenance: every skill has a `SOURCES.md` (upstream files pinned to the revision inspected, license, what was taken and what was left); [docs/MAINTENANCE.md](docs/MAINTENANCE.md) describes the review procedure and [docs/research-heads.json](docs/research-heads.json) the heads read.
+
+### Evaluation
+
+- A skill's `SOURCES.md` no longer changes its fingerprint, so provenance edits do not invalidate eval runs.
+
 ## 1.1.0 (2026-12-03)
 
 Skills now fire reliably on Haiku 5.5, and every eval result is reproducible. Method and evidence: [docs/EVALS.md](docs/EVALS.md); numbers: [evals/RESULTS.md](evals/RESULTS.md).
