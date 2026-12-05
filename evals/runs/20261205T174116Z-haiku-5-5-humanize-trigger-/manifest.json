@@ -1,0 +1,134 @@
+{
+  "runId": "20261205T174116Z-haiku-5-5-humanize-trigger-",
+  "startedAt": "2026-12-05T17:41:16.291Z",
+  "claudeCode": "2.1.337 (Claude Code)",
+  "model": "claude-haiku-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.1.0",
+    "path": ".",
+    "commit": "bd8f7d268f9bcd7494ef7bdaa206a036919070c1",
+    "dirty": false
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "humanize-trigger-*",
+    "runs": 5,
+    "ablation": "none",
+    "threshold": 1,
+    "maxCostUsd": 3,
+    "concurrency": 4,
+    "allowTools": null,
+    "scaffold": true,
+    "command": "claude plugin eval . --case humanize-trigger-* --runs 5 --model claude-haiku-5-5 --judge-model claude-sonnet-5-5 --ablation none --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 3 --output-dir .\\tmp\\eval-runs\\20261205T174116Z-haiku-5-5-humanize-trigger- --report .\\tmp\\eval-runs\\20261205T174116Z-haiku-5-5-humanize-trigger-\\report.html --concurrency 4 --trust-plugin"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.337",
+  "modelsObserved": [
+    "claude-haiku-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-05T17:43:58.338Z",
+  "wallSeconds": 162,
+  "costUsd": 0.26757911999999995,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "humanize-trigger-direct-1": {
+      "case": "016871a36ad9f14a",
+      "skill": "5d5abec895a3375b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "humanize-trigger-direct-2": {
+      "case": "f7cf2c0ebe3367d4",
+      "skill": "5d5abec895a3375b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "humanize-trigger-near-miss-1": {
+      "case": "f03114ac766dee24",
+      "skill": "5d5abec895a3375b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "humanize-trigger-near-miss-2": {
+      "case": "6bb211a662fa0e1c",
+      "skill": "5d5abec895a3375b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "humanize-trigger-near-miss-3": {
+      "case": "4de359aef4238525",
+      "skill": "5d5abec895a3375b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "humanize-trigger-near-miss-4": {
+      "case": "6ae58b5215971a39",
+      "skill": "5d5abec895a3375b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "humanize-trigger-near-miss-5": {
+      "case": "b2e7a25b35aae024",
+      "skill": "5d5abec895a3375b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "humanize-trigger-near-miss-6": {
+      "case": "69697f37106d828e",
+      "skill": "5d5abec895a3375b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "humanize-trigger-near-miss-7": {
+      "case": "acbf4611dd0d6509",
+      "skill": "5d5abec895a3375b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "humanize-trigger-reworded-1": {
+      "case": "b2cdccddaa33007a",
+      "skill": "5d5abec895a3375b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "humanize-trigger-reworded-2": {
+      "case": "f4edffc329398c52",
+      "skill": "5d5abec895a3375b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "humanize-trigger-reworded-3": {
+      "case": "309e73f3b7bb759e",
+      "skill": "5d5abec895a3375b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "humanize-trigger-reworded-4": {
+      "case": "aaf0dc71fb01f34e",
+      "skill": "5d5abec895a3375b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "humanize-trigger-reworded-5": {
+      "case": "0091f1138e317865",
+      "skill": "5d5abec895a3375b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "humanize-trigger-reworded-6": {
+      "case": "2872f54daa2d38cc",
+      "skill": "5d5abec895a3375b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "humanize-trigger-reworded-7": {
+      "case": "aa27936871a23ec7",
+      "skill": "5d5abec895a3375b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "humanize-trigger-reworded-8": {
+      "case": "bd04af8105ca58c7",
+      "skill": "5d5abec895a3375b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "humanize-trigger-reworded-9": {
+      "case": "33c56f3f031e38fc",
+      "skill": "5d5abec895a3375b",
+      "listing": "d0c0f737c50f516b"
+    }
+  }
+}

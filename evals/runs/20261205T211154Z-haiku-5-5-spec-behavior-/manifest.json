@@ -1,0 +1,59 @@
+{
+  "runId": "20261205T211154Z-haiku-5-5-spec-behavior-",
+  "startedAt": "2026-12-05T21:11:54.224Z",
+  "claudeCode": "2.1.337 (Claude Code)",
+  "model": "claude-haiku-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.2.0",
+    "path": ".",
+    "commit": "92758cd965f8f7a79312e4eff3ab83083041b211",
+    "dirty": false
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "spec-behavior-*",
+    "runs": 5,
+    "ablation": "with-without",
+    "threshold": 1,
+    "maxCostUsd": 4,
+    "concurrency": 4,
+    "allowTools": "Write,Edit,WebSearch,WebFetch",
+    "scaffold": true,
+    "command": "claude plugin eval . --case spec-behavior-* --runs 5 --model claude-haiku-5-5 --judge-model claude-sonnet-5-5 --ablation with-without --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 4 --output-dir .\\tmp\\eval-runs\\20261205T211154Z-haiku-5-5-spec-behavior- --report .\\tmp\\eval-runs\\20261205T211154Z-haiku-5-5-spec-behavior-\\report.html --concurrency 4 --trust-plugin --allow-tools Write Edit WebSearch WebFetch"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.337",
+  "modelsObserved": [
+    "claude-haiku-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-05T21:15:29.089Z",
+  "wallSeconds": 215,
+  "costUsd": 1.7469396500000003,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "spec-behavior-1": {
+      "case": "2770444a132408bb",
+      "skill": "333dced7df48a2d2",
+      "listing": "d0c0f737c50f516b"
+    },
+    "spec-behavior-2": {
+      "case": "bfb2077a1308f8f1",
+      "skill": "333dced7df48a2d2",
+      "listing": "d0c0f737c50f516b"
+    },
+    "spec-behavior-3": {
+      "case": "183beb58e21cf005",
+      "skill": "333dced7df48a2d2",
+      "listing": "d0c0f737c50f516b"
+    }
+  }
+}

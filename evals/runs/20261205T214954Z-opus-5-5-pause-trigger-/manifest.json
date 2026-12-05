@@ -1,0 +1,134 @@
+{
+  "runId": "20261205T214954Z-opus-5-5-pause-trigger-",
+  "startedAt": "2026-12-05T21:49:54.519Z",
+  "claudeCode": "2.1.337 (Claude Code)",
+  "model": "claude-opus-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.2.0",
+    "path": ".",
+    "commit": "92758cd965f8f7a79312e4eff3ab83083041b211",
+    "dirty": false
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "pause-trigger-*",
+    "runs": 1,
+    "ablation": "none",
+    "threshold": 1,
+    "maxCostUsd": 6,
+    "concurrency": 4,
+    "allowTools": null,
+    "scaffold": true,
+    "command": "claude plugin eval . --case pause-trigger-* --runs 1 --model claude-opus-5-5 --judge-model claude-sonnet-5-5 --ablation none --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 6 --output-dir .\\tmp\\eval-runs\\20261205T214954Z-opus-5-5-pause-trigger- --report .\\tmp\\eval-runs\\20261205T214954Z-opus-5-5-pause-trigger-\\report.html --concurrency 4 --trust-plugin"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.337",
+  "modelsObserved": [
+    "claude-opus-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-05T21:50:39.122Z",
+  "wallSeconds": 44,
+  "costUsd": 1.3752861999999997,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "pause-trigger-direct-1": {
+      "case": "696fe956b1d13dc3",
+      "skill": "d394536fc86b8474",
+      "listing": "d0c0f737c50f516b"
+    },
+    "pause-trigger-direct-2": {
+      "case": "1115249cc4272eaf",
+      "skill": "d394536fc86b8474",
+      "listing": "d0c0f737c50f516b"
+    },
+    "pause-trigger-near-miss-1": {
+      "case": "1b319a51ddac9944",
+      "skill": "d394536fc86b8474",
+      "listing": "d0c0f737c50f516b"
+    },
+    "pause-trigger-near-miss-2": {
+      "case": "e022f6ccd79ca159",
+      "skill": "d394536fc86b8474",
+      "listing": "d0c0f737c50f516b"
+    },
+    "pause-trigger-near-miss-3": {
+      "case": "725da854680fda6f",
+      "skill": "d394536fc86b8474",
+      "listing": "d0c0f737c50f516b"
+    },
+    "pause-trigger-near-miss-4": {
+      "case": "b6e9fb024be8688c",
+      "skill": "d394536fc86b8474",
+      "listing": "d0c0f737c50f516b"
+    },
+    "pause-trigger-near-miss-5": {
+      "case": "b07558e80c00513d",
+      "skill": "d394536fc86b8474",
+      "listing": "d0c0f737c50f516b"
+    },
+    "pause-trigger-near-miss-6": {
+      "case": "aeeef4159d56fbfc",
+      "skill": "d394536fc86b8474",
+      "listing": "d0c0f737c50f516b"
+    },
+    "pause-trigger-near-miss-7": {
+      "case": "0ecfda78ef1b5608",
+      "skill": "d394536fc86b8474",
+      "listing": "d0c0f737c50f516b"
+    },
+    "pause-trigger-reworded-1": {
+      "case": "6b96767e1e0fbb45",
+      "skill": "d394536fc86b8474",
+      "listing": "d0c0f737c50f516b"
+    },
+    "pause-trigger-reworded-2": {
+      "case": "4fa1b2403cb5831e",
+      "skill": "d394536fc86b8474",
+      "listing": "d0c0f737c50f516b"
+    },
+    "pause-trigger-reworded-3": {
+      "case": "0df2013d9d7fa5a8",
+      "skill": "d394536fc86b8474",
+      "listing": "d0c0f737c50f516b"
+    },
+    "pause-trigger-reworded-4": {
+      "case": "343ca2ba3eb57ca0",
+      "skill": "d394536fc86b8474",
+      "listing": "d0c0f737c50f516b"
+    },
+    "pause-trigger-reworded-5": {
+      "case": "0be5f0f08460b28c",
+      "skill": "d394536fc86b8474",
+      "listing": "d0c0f737c50f516b"
+    },
+    "pause-trigger-reworded-6": {
+      "case": "d424d7ff43fdc819",
+      "skill": "d394536fc86b8474",
+      "listing": "d0c0f737c50f516b"
+    },
+    "pause-trigger-reworded-7": {
+      "case": "03c1f23be64b6192",
+      "skill": "d394536fc86b8474",
+      "listing": "d0c0f737c50f516b"
+    },
+    "pause-trigger-reworded-8": {
+      "case": "07655fc169753510",
+      "skill": "d394536fc86b8474",
+      "listing": "d0c0f737c50f516b"
+    },
+    "pause-trigger-reworded-9": {
+      "case": "b65321be228d6ecb",
+      "skill": "d394536fc86b8474",
+      "listing": "d0c0f737c50f516b"
+    }
+  }
+}

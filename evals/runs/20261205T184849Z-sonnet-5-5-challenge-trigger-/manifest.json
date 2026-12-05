@@ -1,0 +1,139 @@
+{
+  "runId": "20261205T184849Z-sonnet-5-5-challenge-trigger-",
+  "startedAt": "2026-12-05T18:48:49.172Z",
+  "claudeCode": "2.1.337 (Claude Code)",
+  "model": "claude-sonnet-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.2.0",
+    "path": ".",
+    "commit": "92758cd965f8f7a79312e4eff3ab83083041b211",
+    "dirty": false
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "challenge-trigger-*",
+    "runs": 2,
+    "ablation": "none",
+    "threshold": 1,
+    "maxCostUsd": 6,
+    "concurrency": 4,
+    "allowTools": null,
+    "scaffold": true,
+    "command": "claude plugin eval . --case challenge-trigger-* --runs 2 --model claude-sonnet-5-5 --judge-model claude-sonnet-5-5 --ablation none --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 6 --output-dir .\\tmp\\eval-runs\\20261205T184849Z-sonnet-5-5-challenge-trigger- --report .\\tmp\\eval-runs\\20261205T184849Z-sonnet-5-5-challenge-trigger-\\report.html --concurrency 4 --trust-plugin"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.337",
+  "modelsObserved": [
+    "claude-sonnet-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-05T18:50:48.212Z",
+  "wallSeconds": 119,
+  "costUsd": 1.6009585,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "challenge-trigger-direct-1": {
+      "case": "4499d5c8bf940d58",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "challenge-trigger-near-miss-1": {
+      "case": "16fae932f9f6dce2",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "challenge-trigger-near-miss-2": {
+      "case": "70dc69cf7fa93c43",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "challenge-trigger-near-miss-3": {
+      "case": "b4b0da8f7bd6b90d",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "challenge-trigger-near-miss-4": {
+      "case": "2e1fc0e6649c6873",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "challenge-trigger-near-miss-5": {
+      "case": "8a2a442ed15dfc4f",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "challenge-trigger-near-miss-6": {
+      "case": "ca803725089d4099",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "challenge-trigger-near-miss-7": {
+      "case": "3729991d8758fb3e",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "challenge-trigger-near-miss-8": {
+      "case": "85f76a86aca066bb",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "challenge-trigger-reworded-1": {
+      "case": "02d54800dc163482",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "challenge-trigger-reworded-10": {
+      "case": "b77ec34b58c1d559",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "challenge-trigger-reworded-2": {
+      "case": "94d24f246a944d2d",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "challenge-trigger-reworded-3": {
+      "case": "d12bbf34b1d01559",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "challenge-trigger-reworded-4": {
+      "case": "bfe983f6df216737",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "challenge-trigger-reworded-5": {
+      "case": "79cb2b8f9318cb36",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "challenge-trigger-reworded-6": {
+      "case": "4b6c49b49ff0b1cd",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "challenge-trigger-reworded-7": {
+      "case": "7510f1a0527f1248",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "challenge-trigger-reworded-8": {
+      "case": "34077d1f2f50c3e2",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    },
+    "challenge-trigger-reworded-9": {
+      "case": "6798750d3b91ede4",
+      "skill": "c9c3db768f5bb20b",
+      "listing": "d0c0f737c50f516b"
+    }
+  }
+}

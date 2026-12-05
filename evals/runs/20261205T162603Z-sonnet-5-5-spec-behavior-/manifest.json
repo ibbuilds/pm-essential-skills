@@ -1,0 +1,54 @@
+{
+  "runId": "20261205T162603Z-sonnet-5-5-spec-behavior-",
+  "startedAt": "2026-12-05T16:26:03.455Z",
+  "claudeCode": "2.1.337 (Claude Code)",
+  "model": "claude-sonnet-5-5",
+  "judgeModel": "claude-sonnet-5-5",
+  "plugin": {
+    "name": "pm-essential-skills",
+    "version": "1.1.0",
+    "path": ".",
+    "commit": "f3e799cec308cc6840702d56a150ef41545aafa3",
+    "dirty": true
+  },
+  "config": {
+    "evalDir": "evals",
+    "caseGlob": "spec-behavior-*",
+    "runs": 3,
+    "ablation": "with-without",
+    "threshold": 1,
+    "maxCostUsd": 3,
+    "concurrency": 1,
+    "allowTools": "Write,Edit",
+    "scaffold": true,
+    "command": "claude plugin eval . --case spec-behavior-* --runs 3 --model claude-sonnet-5-5 --judge-model claude-sonnet-5-5 --ablation with-without --eval-dir evals --scaffold --keep-temp --no-publish --max-cost-usd 3 --output-dir .\\tmp\\eval-runs\\20261205T162603Z-sonnet-5-5-spec-behavior- --report .\\tmp\\eval-runs\\20261205T162603Z-sonnet-5-5-spec-behavior-\\report.html --trust-plugin --allow-tools Write Edit"
+  },
+  "environment": {
+    "os": "win32",
+    "osRelease": "10.0.26300",
+    "arch": "x64",
+    "node": "v24.15.0"
+  },
+  "claudeCodeReported": "2.1.337",
+  "modelsObserved": [
+    "claude-sonnet-5-5"
+  ],
+  "harvested": false,
+  "finishedAt": "2026-12-05T16:30:48.007Z",
+  "wallSeconds": 284,
+  "costUsd": 0.9764635,
+  "partial": false,
+  "partialReason": null,
+  "fingerprints": {
+    "spec-behavior-1": {
+      "case": "4333afc253d4c94a",
+      "skill": "e3b0c44298fc1c14",
+      "listing": "08ef988bb6b87d6c"
+    },
+    "spec-behavior-2": {
+      "case": "a1b6f86acf3f7b8e",
+      "skill": "e3b0c44298fc1c14",
+      "listing": "08ef988bb6b87d6c"
+    }
+  }
+}
