@@ -42,7 +42,8 @@ export function fingerprints(plugin: string, caseName: string, evalDir = "evals"
   for (const f of skillFiles.sort()) listing.update((readFileSync(f, "utf8").replace(/\r\n/g, "\n").match(/^---\n[\s\S]*?\n---/) ?? [""])[0]);
   return {
     case: sha(files(join(plugin, evalDir, caseName)), plugin),
-    skill: sha(files(join(plugin, "skills", skill)), plugin),
+    // SOURCES.md is maintainer provenance: no skill links it and the model never loads it.
+    skill: sha(files(join(plugin, "skills", skill)).filter((p) => basename(p) !== "SOURCES.md"), plugin),
     listing: listing.digest("hex").slice(0, 16),
   };
 }

@@ -3,7 +3,24 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { strayEvalDirs } from "../scripts/eval-run.ts";
+import { fingerprints, strayEvalDirs } from "../scripts/eval-run.ts";
+
+test("a skill's SOURCES.md, which the model never loads, does not change its fingerprint", () => {
+  const root = mkdtempSync(join(tmpdir(), "eval-run-test-"));
+  try {
+    mkdirSync(join(root, "skills", "plan-first"), { recursive: true });
+    mkdirSync(join(root, "evals", "plan-first-trigger-direct-1"), { recursive: true });
+    writeFileSync(join(root, "skills", "plan-first", "SKILL.md"), "---\nname: plan-first\ndescription: x\n---\nbody\n");
+    writeFileSync(join(root, "evals", "plan-first-trigger-direct-1", "prompt.md"), "hi\n");
+    const before = fingerprints(root, "plan-first-trigger-direct-1");
+    writeFileSync(join(root, "skills", "plan-first", "SOURCES.md"), "# Sources\n");
+    assert.deepEqual(fingerprints(root, "plan-first-trigger-direct-1"), before);
+    writeFileSync(join(root, "skills", "plan-first", "EXAMPLES.md"), "loaded on demand\n");
+    assert.notEqual(fingerprints(root, "plan-first-trigger-direct-1").skill, before.skill);
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});
 
 test("finds eval cases outside the eval dir, which claude plugin eval would also run", () => {
   const root = mkdtempSync(join(tmpdir(), "eval-run-test-"));
