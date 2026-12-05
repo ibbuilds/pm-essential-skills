@@ -4,5 +4,17 @@
     "to": "08ef988bb6b87d6c",
     "changed": ["plan-first"],
     "note": "1.1.0: plan-first's description adds 'building an app, site or system' to its examples, drops the duplicate quoted 'roadmap' and shortens its even-when clause; no other description changed."
+  },
+  {
+    "from": "08ef988bb6b87d6c",
+    "to": "d0c0f737c50f516b",
+    "changed": ["spec"],
+    "note": "1.2.0: adds the spec skill; no existing description changed. Every trigger case was rerun on the new listing to check that spec takes no other skill's prompts. discover and plan-first bodies changed, so their skill fingerprints already exclude old runs."
+  },
+  {
+    "from": "9027ea5e7f7a06c4",
+    "to": "d0c0f737c50f516b",
+    "changed": ["plan-first", "spec"],
+    "note": "Both steps above, for runs recorded before 1.1.0's plan-first change."
   }
 ]
