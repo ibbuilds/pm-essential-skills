@@ -102,15 +102,15 @@ Main upstream files each skill drew on, at the revision last inspected (5 Decemb
 
 ### All credits
 
-Ideas adapted from these sources, with the text rewritten:
+Ideas adapted or credited since 1.0, with the text rewritten. Where a credited idea could not be found in the source at the revision inspected for 1.2, the entry says so; per-skill detail is in each `SOURCES.md`.
 
 - [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT): grilling rounds with recommended answers, handoffs that point to files.
 - [obra/superpowers](https://github.com/obra/superpowers) (MIT): plan before building, stop after repeated failed fixes, baseline-first skill testing, matching the instruction's form to the failure.
 - [cursor/plugins pstack](https://github.com/cursor/plugins/tree/main/pstack) (MIT): the cheapest durable fix for a repeated mistake; the catalogue of AI-writing tells.
 - [blader/humanizer](https://github.com/blader/humanizer) (MIT): AI-writing tells, voice samples, text as material.
 - [EveryInc compound-engineering](https://github.com/EveryInc/compound-engineering-plugin) (MIT) and [gstack](https://github.com/garrytan/gstack) (MIT): pressure-testing demand, evidence of behavior over stated interest.
-- [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD) (MIT) and [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT): cold-reader critique, claim ledgers with independent sources.
-- [HumanLayer](https://github.com/humanlayer/humanlayer) (Apache-2.0): handoffs with dead ends, re-verifying state on resume.
+- [BMAD Method](https://github.com/bmad-code-org/BMAD-METHOD) (MIT) and [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (MIT): cold-reader critique; claim ledgers with independent sources (credited in 1.0, not located at the revision inspected).
+- [HumanLayer](https://github.com/humanlayer/humanlayer) (Apache-2.0): handoffs with dead ends, re-verifying state on resume (credited in 1.0, not located at the revision inspected).
 - [Paweł Huryn's pm-skills](https://github.com/phuryn/pm-skills) (MIT): red-team issues framed as "fails if", ranked by how cheaply they can be tested.
 - [anthropics/knowledge-work-plugins](https://github.com/anthropics/knowledge-work-plugins) (Apache-2.0), [jamditis/claude-skills-journalism](https://github.com/jamditis/claude-skills-journalism) (MIT) and [Dean Peters' Product-Manager-Skills](https://github.com/deanpeters/Product-Manager-Skills) (CC BY-NC-SA 4.0, ideas only, no text): the slop test, disconfirmation searches, intent versus commitment.
 - [Matt Pocock's to-spec](https://github.com/mattpocock/skills/tree/main/skills/engineering/to-spec) and [Paweł Huryn's create-prd](https://github.com/phuryn/pm-skills/tree/main/pm-execution/skills/create-prd) (MIT): a spec records decisions already made, and unknowns stay marked as open.
