@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2.0 (unreleased)
+## 1.2.0 (2026-12-05)
 
 A product spec skill, and a standalone pack. Method and evidence: [docs/EVALS.md](docs/EVALS.md#spec-in-120); numbers: [evals/RESULTS.md](evals/RESULTS.md).
 

@@ -4,7 +4,7 @@ A Claude Code plugin for the thinking that comes before and around the work: dec
 
 Each skill starts on its own when the situation fits, and you can call one by name, such as `/pm-essential-skills:challenge`. It works for any kind of work, not only code. It is standalone: no skill calls or needs another plugin.
 
-**Status:** 1.2.0 (unreleased). Evaluated on Claude Code 2.1.334 to 2.1.337 with Opus 5.5, Sonnet 5.5 and Haiku 5.5; every run records its versions, commit, configuration, tokens, latency and cost ([docs/EVALS.md](docs/EVALS.md)).
+**Status:** 1.2.0. Evaluated on Claude Code 2.1.334 to 2.1.337 with Opus 5.5, Sonnet 5.5 and Haiku 5.5; every run records its versions, commit, configuration, tokens, latency and cost ([docs/EVALS.md](docs/EVALS.md)).
 
 | Model | Skill fires when it should | Stays silent on near-misses | Behavior cases passed, with / without plugin |
 | --- | --- | --- | --- |
